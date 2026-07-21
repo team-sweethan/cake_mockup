@@ -1,0 +1,31 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 | 케이크 쇼핑몰</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/customer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page-title="로그인">
+  <div data-include="/components/customer-header.html"></div>
+  <main class="page-container page-container--form">
+    <h1>로그인</h1><form class="panel" data-mock-form data-success-url="/customer/main.html">
+      <div class="form-group"><label class="form-label" for="login-email">이메일 <span class="required">*</span></label><input class="form-control" id="login-email" type="email" placeholder="example@email.com" required></div>
+      <div class="form-group"><label class="form-label" for="login-password">비밀번호 <span class="required">*</span></label><input class="form-control" id="login-password" type="password" placeholder="비밀번호 입력" required></div>
+      <div class="error-box" role="status">이메일 또는 비밀번호가 올바르지 않습니다. (실패 메시지 영역)</div>
+      <button class="btn btn--primary btn--block" type="submit">로그인</button><hr class="divider">
+      <div class="stack"><button class="btn btn--block" type="button">소셜 로그인 (카카오)</button><button class="btn btn--block" type="button">소셜 로그인 (네이버)</button></div>
+      <div class="cluster cluster--between"><a class="btn" href="/customer/signup.html">회원가입</a><button class="btn" type="button" data-modal-open="password-modal">비밀번호 찾기</button></div>
+    </form>
+    <div class="modal" id="password-modal" hidden><div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="password-title"><h2 id="password-title">비밀번호 찾기</h2><p class="text-muted">가입한 이메일로 재설정 안내를 보내는 목업입니다.</p><div class="cluster"><button class="btn btn--primary" type="button" data-modal-close>확인</button></div></div></div>
+  </main>
+  <div data-include="/components/customer-footer.html"></div>
+  <script src="/js/include.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/customer.js"></script>
+</body>
+</html>

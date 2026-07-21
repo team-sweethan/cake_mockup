@@ -1,0 +1,29 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>매장 | 관리자</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page-title="매장">
+  <div class="admin-layout">
+    <div data-include="/components/admin-sidebar.html"></div>
+    <div class="admin-main">
+      <div data-include="/components/admin-header.html"></div>
+      <main class="admin-content">
+        <h1 class="admin-page-title">매장 정보 관리</h1><form data-mock-form data-success-message="매장 정보가 목업 상태로 저장되었습니다." style="max-width:680px"><section class="section"><h2 class="section-title">기본 정보</h2><div class="panel"><div class="form-group"><label class="form-label" for="store-name">매장명 <span class="required">*</span></label><input class="form-control" id="store-name" value="스위트온 케이크" required></div><div class="form-group"><label class="form-label" for="store-description">매장 소개</label><textarea class="form-control form-control--textarea" id="store-description">정성껏 만드는 예약 케이크 전문점입니다.</textarea></div><div class="form-group"><label class="form-label" for="store-address">주소 <span class="required">*</span></label><input class="form-control" id="store-address" value="서울시 OO구 OO로 OO번지" required></div><div class="form-group"><label class="form-label" for="store-phone">연락처 <span class="required">*</span></label><input class="form-control" id="store-phone" value="02-0000-0000" required></div></div></section>
+        <section class="section"><h2 class="section-title">영업 시간</h2><div class="panel"><div class="grid grid--2"><div class="form-group"><label class="form-label" for="weekday-hours">평일 영업시간</label><input class="form-control" id="weekday-hours" value="10:00 ~ 20:00"></div><div class="form-group"><label class="form-label" for="weekend-hours">주말 영업시간</label><input class="form-control" id="weekend-hours" value="11:00 ~ 18:00"></div></div><fieldset class="form-group"><legend class="form-label">정기 휴무일</legend><div class="choice-list"><label class="choice"><input type="checkbox"> 월</label><label class="choice"><input type="checkbox"> 화</label><label class="choice"><input type="checkbox"> 수</label><label class="choice"><input type="checkbox"> 목</label><label class="choice"><input type="checkbox"> 금</label><label class="choice"><input type="checkbox"> 토</label><label class="choice"><input type="checkbox"> 일</label></div></fieldset><div class="form-group"><label class="form-label" for="special-holiday">특정 휴무일 추가</label><input class="form-control" id="special-holiday" value="2025-01-27 (설 연휴)"><p class="form-help">추가한 휴무일 목록이 표시됨</p></div></div></section>
+        <section class="section"><h2 class="section-title">픽업 정보</h2><div class="panel"><div class="form-group"><label class="form-label" for="pickup-place">픽업 장소 <span class="required">*</span></label><input class="form-control" id="pickup-place" value="1층 카운터" required></div><div class="grid grid--2"><div class="form-group"><label class="form-label" for="pickup-start">픽업 시작 시간</label><input class="form-control" id="pickup-start" type="time" value="10:00"></div><div class="form-group"><label class="form-label" for="pickup-end">픽업 종료 시간</label><input class="form-control" id="pickup-end" type="time" value="19:00"></div></div><div class="form-group"><label class="form-label" for="pickup-unit">픽업 시간 간격</label><select class="form-control" id="pickup-unit"><option>1시간 단위</option><option>30분 단위</option></select></div></div></section><button class="btn btn--primary" type="submit">저장하기</button></form>
+      </main>
+    </div>
+  </div>
+  <script src="/js/include.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

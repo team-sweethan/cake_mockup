@@ -1,0 +1,29 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>대시보드 | 관리자</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page-title="대시보드">
+  <div class="admin-layout">
+    <div data-include="/components/admin-sidebar.html"></div>
+    <div class="admin-main">
+      <div data-include="/components/admin-header.html"></div>
+      <main class="admin-content">
+        <h1 class="admin-page-title">대시보드</h1><section class="grid grid--4 section"><article class="metric-card"><p class="metric-card__label">오늘 주문</p><p class="metric-card__value">12건</p></article><article class="metric-card"><p class="metric-card__label">오늘 매출</p><p class="metric-card__value">480,000원</p></article><article class="metric-card"><p class="metric-card__label">승인 대기</p><p class="metric-card__value">3건</p></article><article class="metric-card"><p class="metric-card__label">취소·환불 요청</p><p class="metric-card__value">1건</p></article></section><section class="grid grid--3 stats-grid section"><article class="metric-card"><p class="metric-card__label">제작 중</p><p class="metric-card__value">5건</p></article><article class="metric-card"><p class="metric-card__label">오늘 픽업 예정</p><p class="metric-card__value">4건</p></article><article class="metric-card"><p class="metric-card__label">재고 부족 상품</p><p class="metric-card__value">2개</p></article></section>
+        <div class="grid grid--2"><section class="section"><h2 class="section-title">최근 주문</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>주문번호</th><th>상품</th><th>상태</th><th>금액</th><th>관리</th></tr></thead><tbody><tr><td>ORD-001</td><td>레터링 케이크</td><td><span class="badge badge--warning">승인 대기</span></td><td>64,000원</td><td><a class="btn" href="/admin/order-detail.html">상세</a></td></tr><tr><td>ORD-002</td><td>딸기 케이크</td><td><span class="badge badge--info">제작 중</span></td><td>35,000원</td><td><a class="btn" href="/admin/order-detail.html">상세</a></td></tr><tr><td>ORD-003</td><td>초코 케이크</td><td><span class="badge">픽업 준비</span></td><td>40,000원</td><td><a class="btn" href="/admin/order-detail.html">상세</a></td></tr></tbody></table></div><a class="btn" href="/admin/orders.html" style="margin-top:8px">전체 주문 보기</a></section><section class="section"><h2 class="section-title">오늘 픽업 일정</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>시간</th><th>주문번호</th><th>상품</th><th>상태</th></tr></thead><tbody><tr><td>11:00</td><td>ORD-004</td><td>딸기 케이크</td><td><span class="badge">픽업 준비</span></td></tr><tr><td>14:00</td><td>ORD-002</td><td>레터링 케이크</td><td><span class="badge badge--info">제작 중</span></td></tr><tr><td>16:00</td><td>ORD-005</td><td>마카롱 케이크</td><td><span class="badge">픽업 준비</span></td></tr></tbody></table></div></section></div>
+        <div class="grid grid--2"><section class="section"><h2 class="section-title">재고 부족 상품</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>상품명</th><th>재고</th><th>조치</th></tr></thead><tbody><tr><td>당일 픽업 세트</td><td><span class="badge badge--danger">2개</span></td><td><a class="btn" href="/admin/products.html">재고 수정</a></td></tr><tr><td>마카롱 케이크</td><td><span class="badge badge--danger">1개</span></td><td><a class="btn" href="/admin/products.html">재고 수정</a></td></tr></tbody></table></div></section><section class="section"><h2 class="section-title">처리할 작업</h2><div class="stack"><div class="panel panel--danger cluster cluster--between"><span>제작 승인 대기 3건</span><a class="btn" href="/admin/orders.html">처리하기</a></div><div class="panel panel--danger cluster cluster--between"><span>취소·환불 요청 1건</span><a class="btn" href="/admin/payment-refund.html">처리하기</a></div><div class="panel cluster cluster--between"><span>신고 처리 대기 후기 2건</span><a class="btn" href="/admin/reviews.html">처리하기</a></div></div></section></div>
+      </main>
+    </div>
+  </div>
+  <script src="/js/include.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
