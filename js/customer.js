@@ -300,5 +300,68 @@
   });
   document.addEventListener("cart:updated", function (event) { updateCartCount(event.detail); });
   document.addEventListener("includes:loaded", function () { updateCartCount(); initializePickup(); initializeCustomOption(); initializeOrderForm(); });
-  document.addEventListener("DOMContentLoaded", function () { updateCartCount(); initializePickup(); initializeCustomOption(); initializeOrderForm(); });
+  document.addEventListener("DOMContentLoaded", function () {
+    updateCartCount();
+    initializePickup();
+    initializeCustomOption();
+    initializeOrderForm();
+
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatImageInput = document.getElementById("chatImageInput");
+    const imageFileName = document.getElementById("imageFileName");
+
+    if (chatImageInput && imageFileName) {
+      chatImageInput.addEventListener("change", function () {
+        imageFileName.textContent = this.files && this.files[0] ? this.files[0].name : "선택된 파일 없음";
+      });
+    }
+
+    if (chatForm && chatInput && chatMessages) {
+      chatForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const text = chatInput.value.trim();
+        const file = chatImageInput && chatImageInput.files ? chatImageInput.files[0] : null;
+        if (!text && !file) return;
+
+        const now = new Date();
+        const timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+
+        let imageHtml = "";
+        if (file) {
+          imageHtml = '<div class="placeholder-image placeholder-image--sm" style="width:140px; height:100px; margin-bottom:4px;">[' + escapeHtml(file.name) + ']</div>';
+        }
+
+        const msgDiv = document.createElement("div");
+        msgDiv.className = "chat-msg chat-msg--me";
+        msgDiv.innerHTML = '<div class="chat-msg__body">' + imageHtml + '<div class="chat-msg__content">' + escapeHtml(text) + '</div></div><div class="chat-msg__meta"><span class="chat-msg__read">읽지않음</span><span class="chat-msg__time">' + timeStr + '</span></div>';
+
+
+
+        chatMessages.appendChild(msgDiv);
+        chatInput.value = "";
+        if (chatImageInput) chatImageInput.value = "";
+        if (imageFileName) imageFileName.textContent = "선택된 파일 없음";
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      });
+    }
+
+    // 연동 주문 카드 클릭 시 해당 대화 위치로 스크롤 이동
+    document.querySelectorAll("[data-scroll-to]").forEach(function (item) {
+      item.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return; // 상세 보기 버튼 클릭 시 스크롤 예외 처리
+        const targetId = this.dataset.scrollTo;
+        const targetElem = document.getElementById(targetId);
+        if (targetElem && chatMessages) {
+          targetElem.scrollIntoView({ behavior: "smooth", block: "start" });
+          targetElem.style.transition = "background-color 0.5s";
+          targetElem.style.backgroundColor = "#fef08a"; // 연란란색 하이라이트 효과
+          setTimeout(function () { targetElem.style.backgroundColor = ""; }, 1500);
+        }
+      });
+    });
+  });
 })();
+
+
