@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글쓰기 | 케이크 쇼핑몰</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/customer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page-title="글쓰기">
+  <div data-include="/components/customer-header.html"></div>
+  <main class="page-container page-container--form">
+    <h1>글쓰기</h1>
+    <form data-mock-form data-success-url="/customer/community-list.html">
+      <section class="section">
+        <h2 class="section-title">분류</h2>
+        <div class="panel">
+          <div class="form-group">
+            <label class="form-label" for="category">분류 <span class="required">*</span></label>
+            <select class="form-control" id="category" required>
+              <option value="">선택하세요</option>
+              <option>후기</option>
+              <option>질문</option>
+              <option>자유</option>
+              <option>레시피</option>
+            </select>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <h2 class="section-title">내용</h2>
+        <div class="panel stack">
+          <div class="form-group">
+            <label class="form-label" for="title">제목 <span class="required">*</span></label>
+            <input class="form-control" id="title" type="text" maxlength="100" placeholder="제목을 입력하세요" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="content">내용 <span class="required">*</span></label>
+            <textarea class="form-control form-control--textarea" id="content" style="min-height:220px" placeholder="내용을 입력하세요" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="images">이미지 첨부 (선택, 최대 5장)</label>
+            <input class="form-control" id="images" type="file" accept="image/*" multiple>
+          </div>
+        </div>
+      </section>
+      <div class="cluster">
+        <button class="btn btn--primary" type="submit">등록</button>
+        <a class="btn" href="/customer/community-list.html">취소</a>
+      </div>
+    </form>
+  </main>
+  <div data-include="/components/customer-footer.html"></div>
+  <script src="/js/include.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/customer.js"></script>
+</body>
+</html>
