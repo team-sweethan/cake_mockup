@@ -347,20 +347,61 @@
       });
     }
 
-    // 연동 주문 카드 클릭 시 해당 대화 위치로 스크롤 이동
+    // 연동 주문 카드 클릭 시 해당 대화 위치로 스크롤 이동 (채팅 박스 내부만 스크롤)
     document.querySelectorAll("[data-scroll-to]").forEach(function (item) {
       item.addEventListener("click", function (e) {
         if (e.target.closest("a")) return; // 상세 보기 버튼 클릭 시 스크롤 예외 처리
         const targetId = this.dataset.scrollTo;
         const targetElem = document.getElementById(targetId);
         if (targetElem && chatMessages) {
-          targetElem.scrollIntoView({ behavior: "smooth", block: "start" });
+          const containerRect = chatMessages.getBoundingClientRect();
+          const targetRect = targetElem.getBoundingClientRect();
+          const relativeTop = targetRect.top - containerRect.top + chatMessages.scrollTop;
+
+          chatMessages.scrollTo({
+            top: relativeTop,
+            behavior: "smooth"
+          });
           targetElem.style.transition = "background-color 0.5s";
-          targetElem.style.backgroundColor = "#fef08a"; // 연란란색 하이라이트 효과
+          targetElem.style.backgroundColor = "#fef08a"; // 노란색 하이라이트 효과
           setTimeout(function () { targetElem.style.backgroundColor = ""; }, 1500);
         }
       });
     });
+
+    // 고객용 실시간 토스트 알림 팝업 기능
+    function showCustomerToast(message, linkUrl) {
+      let container = document.querySelector(".toast-container");
+      if (!container) {
+        container = document.createElement("div");
+        container.className = "toast-container";
+        document.body.appendChild(container);
+      }
+
+      const toast = document.createElement("div");
+      toast.className = "toast-item";
+      toast.innerHTML = '<span>' + message + '</span><span style="font-size:11px; opacity:0.8;">[이동 ➔]</span>';
+
+      if (linkUrl) {
+        toast.addEventListener("click", function () {
+          location.href = linkUrl;
+        });
+      }
+
+      container.appendChild(toast);
+      setTimeout(function () { toast.classList.add("is-show"); }, 50);
+
+      // 4초 후 부드럽게 사라짐
+      setTimeout(function () {
+        toast.classList.remove("is-show");
+        setTimeout(function () { toast.remove(); }, 400);
+      }, 4000);
+    }
+
+    // 고객 페이지 접속 1.2초 후 토스트 알림 목업 자동 시연
+    setTimeout(function () {
+      showCustomerToast("🎉 [주문 승인] 레터링 케이크 제작이 승인되었습니다! 결제를 진행해 주세요.", "/customer/chat.html");
+    }, 1200);
   });
 })();
 
