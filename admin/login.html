@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>관리자 로그인 | 케이크 쇼핑몰</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body data-page-title="관리자 로그인">
+  <main class="page-container page-container--form">
+    <section class="panel" style="margin-top:var(--space-8)">
+      <div style="text-align:center;margin-bottom:var(--space-5)">
+        <p class="text-muted" style="margin-bottom:var(--space-1)">케이크 쇼핑몰</p>
+        <h1 style="margin-bottom:var(--space-2)">관리자 로그인</h1>
+        <p class="text-muted">관리자 계정으로 로그인해 주세요.</p>
+      </div>
+
+      <form data-mock-form data-success-url="/admin/dashboard.html">
+        <div class="form-group">
+          <label class="form-label" for="admin-login-id">관리자 아이디 <span class="required">*</span></label>
+          <input class="form-control" id="admin-login-id" name="adminId" type="text" autocomplete="username" placeholder="관리자 아이디 입력" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-login-password">비밀번호 <span class="required">*</span></label>
+          <input class="form-control" id="admin-login-password" name="password" type="password" autocomplete="current-password" placeholder="비밀번호 입력" required>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">로그인</button>
+      </form>
+
+      <hr class="divider">
+      <a class="btn btn--block" href="/customer/main.html">고객 화면으로 돌아가기</a>
+    </section>
+  </main>
+  <script src="/js/common.js"></script>
+</body>
+</html>
