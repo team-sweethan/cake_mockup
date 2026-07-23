@@ -23,7 +23,7 @@ $Body
   <div data-include="/components/customer-footer.html"></div>
   <script src="/js/include.js"></script>
   <script src="/js/common.js"></script>
-  <script src="/js/customer.js"></script>
+  <script src="/js/customer/customer.js"></script>
 </body>
 </html>
 "@
@@ -56,7 +56,7 @@ $Body
   </div>
   <script src="/js/include.js"></script>
   <script src="/js/common.js"></script>
-  <script src="/js/admin.js"></script>
+  <script src="/js/admin/admin.js"></script>
 </body>
 </html>
 "@

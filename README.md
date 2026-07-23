@@ -89,8 +89,10 @@ CSS 디자인에는 ID 선택자를 쓰지 않았습니다. ID는 label 연결, 
 
 - `include.js`: 공통 HTML fetch include와 실패 예외 처리
 - `common.js`: 수량 증감, 탭·필터 선택, 모달, 확인창, 필수 입력 오류, 관리자 현재 메뉴
-- `customer.js`: 쿠폰 선택, 알림 전체 읽음, 약관 전체 선택
-- `admin.js`: 주문·제작 상태 목업 변경
+- `customer/customer.js`: 쿠폰 선택, 알림 전체 읽음, 약관 전체 선택
+- `customer/cart.js`: 장바구니 상품 렌더링, 선택, 수량 변경, 주문 이동
+- `admin/admin.js`: 주문·제작 상태 목업 변경
+- `admin/community-admin.js`: 커뮤니티 게시글 제재·해제 상태 변경
 
 JavaScript가 꺼져 있어도 기본 콘텐츠, 실제 링크, 폼, 표와 레이아웃은 표시됩니다.
 
