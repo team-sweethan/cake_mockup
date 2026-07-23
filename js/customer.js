@@ -1,9 +1,12 @@
 (function () {
   "use strict";
+
+  // 브라우저 저장소에서 사용하는 장바구니와 편집 대상 키를 한곳에 정의한다.
   const CART_KEY = "cakeShopCart";
   const PENDING_KEY = "cakeShopPendingProduct";
   const PICKUP_TARGET_KEY = "cakeShopCartPickupTarget";
 
+  // localStorage의 장바구니를 읽고 유효한 상품 배열만 반환한다.
   function readCart() {
     try {
       const value = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
@@ -13,11 +16,13 @@
     }
   }
 
+  // 장바구니를 저장하고 다른 UI가 갱신할 수 있도록 cart:updated 이벤트를 발생시킨다.
   function writeCart(items) {
     try { localStorage.setItem(CART_KEY, JSON.stringify(items)); } catch (error) { /* 저장소를 사용할 수 없는 환경에서는 화면만 유지 */ }
     document.dispatchEvent(new CustomEvent("cart:updated", { detail: items }));
   }
 
+  // 같은 id의 상품은 수량을 합치고, 새로운 상품은 배열 끝에 추가한다.
   function addCartItem(item) {
     const items = readCart();
     const same = items.find(function (current) { return current.id === item.id; });
@@ -26,6 +31,7 @@
     writeCart(items);
   }
 
+  // 장바구니 전체 수량을 계산해 공통 헤더의 표시를 갱신한다.
   function cartQuantity(items) {
     return items.reduce(function (sum, item) { return sum + Math.max(0, Number(item.quantity) || 0); }, 0);
   }
@@ -35,6 +41,7 @@
     document.querySelectorAll("[data-cart-count]").forEach(function (link) { link.textContent = "장바구니 (" + count + ")"; });
   }
 
+  // 상품 상세에서 픽업 설정 화면으로 전달할 임시 상품을 세션에서 읽고 쓴다.
   function readPendingProduct() {
     try { return JSON.parse(sessionStorage.getItem(PENDING_KEY) || "null"); } catch (error) { return null; }
   }
@@ -43,12 +50,14 @@
     try { sessionStorage.setItem(PENDING_KEY, JSON.stringify(product)); } catch (error) { /* 세션 저장소 미지원 */ }
   }
 
+  // 일반 상품 주문을 시작할 때 현재 수량과 기본 상품 정보를 세션에 저장한다.
   function prepareProduct() {
     const output = document.querySelector("[data-quantity-value]");
     try { sessionStorage.removeItem(PICKUP_TARGET_KEY); } catch (error) { /* 세션 저장소 미지원 */ }
     writePendingProduct({ productId: "cake-strawberry-cream", name: "딸기 생크림 케이크", type: "일반 케이크", basePrice: 35000, optionPrice: 0, quantity: Number(output && output.textContent) || 1, stock: 12 });
   }
 
+  // 픽업 일시를 나중에 선택할 수 있는 상태로 일반 상품을 장바구니에 바로 추가한다.
   function addProductFromDetail() {
     const output = document.querySelector("[data-quantity-value]");
     addCartItem({
@@ -67,10 +76,12 @@
     location.href = "/customer/cart.html";
   }
 
+  // 장바구니에서 옵션을 수정하기 위해 선택한 상품 id를 세션에서 가져온다.
   function pickupTarget() {
     try { return sessionStorage.getItem(PICKUP_TARGET_KEY) || ""; } catch (error) { return ""; }
   }
 
+  // 픽업 설정 화면에 임시 상품 또는 수정 대상 상품의 기존 값을 채운다.
   function initializePickup() {
     if (!document.querySelector("[data-add-normal-cart]")) return;
     const targetId = pickupTarget();
@@ -98,6 +109,7 @@
     updatePickupPrice();
   }
 
+  // 선택한 수량을 기준으로 픽업 설정 화면의 상품 금액을 다시 계산한다.
   function updatePickupPrice() {
     const output = document.querySelector("[data-quantity-value]");
     const quantity = Number(output && output.textContent) || 1;
@@ -110,6 +122,7 @@
     if (totalNode) totalNode.textContent = total;
   }
 
+  // 픽업 날짜·시간 검증 결과를 화면의 오류 영역에 표시한다.
   function showPickupError(message) {
     const node = document.querySelector("[data-pickup-error]");
     if (!node) return;
@@ -117,6 +130,7 @@
     node.hidden = !message;
   }
 
+  // 일반 상품의 픽업 정보를 검증하고 신규 추가 또는 기존 상품 수정을 처리한다.
   function addNormalProduct() {
     const date = document.getElementById("pickup-date");
     const time = document.querySelector("[data-select-group] [data-select].is-active");
@@ -156,11 +170,13 @@
     location.href = "/customer/cart.html";
   }
 
+  // 주문 제작 폼에서 선택된 옵션의 이름, 표시값, 추가 금액을 읽는다.
   function optionFrom(form, name) {
     const input = form.querySelector('input[name="' + name + '"]:checked');
     return input ? { name: name, label: input.value, price: Number(input.dataset.optionPrice || 0) } : null;
   }
 
+  // 장바구니에서 주문 제작 상품을 수정할 때 기존 옵션을 폼에 복원한다.
   function initializeCustomOption() {
     const form = document.querySelector("[data-add-custom-cart]") && document.querySelector("[data-add-custom-cart]").closest("form");
     const targetId = pickupTarget();
@@ -179,10 +195,12 @@
     if (requestButton) requestButton.hidden = true;
   }
 
+  // 사용자 입력을 동적 HTML에 넣기 전에 특수 문자를 안전한 엔티티로 변환한다.
   function escapeHtml(value) {
     return String(value == null ? "" : value).replace(/[&<>'"]/g, function (char) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]; });
   }
 
+  // 장바구니에서 넘어온 선택 상품과 합계 금액을 주문서 화면에 채운다.
   function initializeOrderForm() {
     const container = document.querySelector("[data-order-items]");
     if (!container || new URLSearchParams(location.search).get("source") !== "cart") return;
@@ -203,6 +221,7 @@
     if (totalNode) { totalNode.dataset.orderTotal = String(base + options); totalNode.textContent = (base + options).toLocaleString("ko-KR") + "원"; }
   }
 
+  // 주문 제작 옵션을 검증하고 상품 객체를 만들어 장바구니에 추가하거나 교체한다.
   function addCustomProduct(button) {
     const form = button.closest("form");
     if (!form) return;
@@ -267,8 +286,10 @@
     location.href = "/customer/cart.html";
   }
 
+  // cart.js가 장바구니 저장 기능을 재사용할 수 있도록 최소 API만 전역에 공개한다.
   window.CakeCart = { read: readCart, write: writeCart, add: addCartItem, updateCount: updateCartCount };
 
+  // 상품 준비, 장바구니 추가, 알림 읽음, 쿠폰 선택을 이벤트 위임으로 처리한다.
   document.addEventListener("click", function (event) {
     const prepare = event.target.closest("[data-prepare-product]");
     if (prepare) prepareProduct();
@@ -293,13 +314,21 @@
       const total = document.querySelector("[data-total]"); if (total) total.textContent = Math.max(0, Number(total.dataset.orderTotal || 35000) - 5000).toLocaleString("ko-KR") + "원";
     }
   });
+
+  // 회원가입 약관의 전체 동의 체크박스를 개별 체크박스에 반영한다.
   document.addEventListener("change", function (event) {
     if (!event.target.matches("[data-check-all]")) return;
     const form = event.target.closest("form");
     if (form) form.querySelectorAll('input[type="checkbox"]:not([data-check-all])').forEach(function (box) { box.checked = event.target.checked; });
   });
+
+  // 장바구니 변경 시 헤더 수량을 갱신한다.
   document.addEventListener("cart:updated", function (event) { updateCartCount(event.detail); });
+
+  // 비동기로 삽입된 헤더까지 준비되면 화면별 장바구니 관련 초기화를 다시 수행한다.
   document.addEventListener("includes:loaded", function () { updateCartCount(); initializePickup(); initializeCustomOption(); initializeOrderForm(); });
+
+  // 기본 DOM이 준비되면 현재 페이지에 존재하는 고객 기능만 초기화한다.
   document.addEventListener("DOMContentLoaded", function () {
     updateCartCount();
     initializePickup();
@@ -312,12 +341,14 @@
     const chatImageInput = document.getElementById("chatImageInput");
     const imageFileName = document.getElementById("imageFileName");
 
+    // 고객이 선택한 채팅 이미지의 파일명을 화면에 표시한다.
     if (chatImageInput && imageFileName) {
       chatImageInput.addEventListener("change", function () {
         imageFileName.textContent = this.files && this.files[0] ? this.files[0].name : "선택된 파일 없음";
       });
     }
 
+    // 채팅 폼 제출 시 실제 전송 대신 대화 메시지 요소를 생성해 화면에 추가한다.
     if (chatForm && chatInput && chatMessages) {
       chatForm.addEventListener("submit", function (e) {
         e.preventDefault();

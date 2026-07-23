@@ -1,5 +1,7 @@
 (function () {
   "use strict";
+
+  // data-set-status 버튼으로 같은 행이나 패널의 관리자 상태 배지를 갱신한다.
   document.addEventListener("click", function (event) {
     const status = event.target.closest("[data-set-status]");
     if (!status) return;
@@ -9,6 +11,7 @@
     window.alert("목업 상태가 ‘" + status.dataset.setStatus + "’(으)로 변경되었습니다.");
   });
 
+  // DOM이 준비되면 현재 화면에 존재하는 관리자 전용 기능만 초기화한다.
   document.addEventListener("DOMContentLoaded", function () {
     const quickSelect = document.getElementById("quickTemplateSelect");
     const chatInput = document.getElementById("adminChatInput");
@@ -17,6 +20,7 @@
     const imageInput = document.getElementById("adminChatImageInput");
     const imageName = document.getElementById("adminImageFileName");
 
+    // 빠른 답변 문구를 선택하면 채팅 입력창에 자동으로 채운다.
     if (quickSelect && chatInput) {
       quickSelect.addEventListener("change", function () {
         if (this.value) {
@@ -26,12 +30,14 @@
       });
     }
 
+    // 채팅 이미지 선택 시 실제 업로드 대신 선택된 파일명을 표시한다.
     if (imageInput && imageName) {
       imageInput.addEventListener("change", function () {
         imageName.textContent = this.files && this.files[0] ? this.files[0].name : "선택된 파일 없음";
       });
     }
 
+    // 관리자 채팅 폼을 제출하면 메시지 요소를 만들어 대화창에 추가한다.
     if (chatForm && chatInput && chatMessages) {
       chatForm.addEventListener("submit", function (e) {
         e.preventDefault();

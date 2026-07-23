@@ -1,9 +1,14 @@
 (function () {
   "use strict";
+
+  // 장바구니 화면과 customer.js가 공개한 저장소 API가 있을 때만 실행한다.
   const root = document.querySelector("[data-cart-root]");
   if (!root || !window.CakeCart) return;
+
+  // 현재 주문 대상으로 선택된 장바구니 상품 id를 보관한다.
   let selected = new Set();
 
+  // 금액 표시와 동적 HTML 생성을 위한 공통 보조 함수들이다.
   function money(value) { return Number(value || 0).toLocaleString("ko-KR") + "원"; }
   function escapeHtml(value) {
     return String(value == null ? "" : value).replace(/[&<>'"]/g, function (char) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[char]; });
@@ -11,6 +16,8 @@
   function available(item) { return item.available !== false && item.status !== "soldout" && item.status !== "stopped"; }
   function unitPrice(item) { return Number(item.basePrice || 0) + Number(item.optionPrice || 0); }
   function itemPickup(item) { return item.pickupDate && item.pickupTime ? item.pickupDate + " " + item.pickupTime : ""; }
+
+  // 주문 제작 상품의 선택 옵션과 추가 금액을 HTML 문자열로 만든다.
   function optionsMarkup(item) {
     if (!Array.isArray(item.options) || !item.options.length) return "";
     const rows = item.options.map(function (option) {
@@ -19,6 +26,8 @@
     const lettering = item.lettering ? "<div>레터링: " + escapeHtml(item.lettering) + "</div>" : "";
     return '<div class="cart-options"><strong>선택 옵션 요약</strong>' + rows + lettering + '<div class="cart-options__price">옵션 추가 금액: +' + money(item.optionPrice) + "</div></div>";
   }
+
+  // 품절, 재고 초과, 픽업 누락 등 주문 불가 상태와 수정 버튼을 만든다.
   function stateMarkup(item) {
     const messages = [];
     if (item.status === "soldout") messages.push("품절된 상품입니다. 주문이 불가합니다.");
@@ -34,6 +43,8 @@
     const missingNotice = missingPickup ? '<p class="form-error cart-item__error">⚠ 픽업 일시를 선택해 주세요.</p>' : "";
     return notices + missingNotice + pickupButton;
   }
+
+  // 장바구니 상품 한 건을 화면에 표시할 article 마크업으로 변환한다.
   function itemMarkup(item) {
     const disabled = !available(item);
     const checked = selected.has(item.id) && !disabled;
@@ -51,9 +62,12 @@
       '<div class="cluster cart-item__bottom">' + controls + '<strong class="cart-item__price">' + money(unitPrice(item) * Number(item.quantity)) + "</strong></div></div></article>";
   }
 
+  // customer.js의 CakeCart API에서 상품을 읽고 주문 가능한 항목을 구분한다.
   function currentItems() { return window.CakeCart.read(); }
   function selectableItems(items) { return items.filter(available); }
   function selectedItems(items) { return items.filter(function (item) { return selected.has(item.id) && available(item); }); }
+
+  // 선택 상품의 수량과 금액을 계산해 우측 주문 요약 영역을 갱신한다.
   function updateSummary(items) {
     const chosen = selectedItems(items);
     const quantity = chosen.reduce(function (sum, item) { return sum + Number(item.quantity); }, 0);
@@ -72,6 +86,8 @@
     const pickups = new Set(chosen.map(itemPickup).filter(Boolean));
     root.querySelector("[data-cart-pickup-warning]").hidden = pickups.size < 2;
   }
+
+  // 저장된 상품 목록을 기준으로 장바구니 상품과 빈 상태를 다시 그린다.
   function render() {
     const items = currentItems();
     const validIds = new Set(items.map(function (item) { return item.id; }));
@@ -82,13 +98,18 @@
     root.querySelector(".cart-toolbar").hidden = items.length === 0;
     updateSummary(items);
   }
+
+  // 상품 변경 내용을 저장한 뒤 화면을 다시 렌더링한다.
   function save(items) { window.CakeCart.write(items); render(); }
+
+  // 장바구니 검증 오류를 사용자에게 표시하거나 숨긴다.
   function showError(message) {
     const error = root.querySelector("[data-cart-error]");
     error.textContent = message;
     error.hidden = !message;
   }
 
+  // 전체 선택과 개별 상품 체크박스 변경을 선택 목록에 반영한다.
   document.addEventListener("change", function (event) {
     if (event.target.matches("[data-cart-check-all]")) {
       selected = event.target.checked ? new Set(selectableItems(currentItems()).map(function (item) { return item.id; })) : new Set();
@@ -100,6 +121,8 @@
       showError(""); updateSummary(currentItems());
     }
   });
+
+  // 삭제, 수량 변경, 옵션 수정, 주문 이동 등 장바구니 버튼을 이벤트 위임으로 처리한다.
   document.addEventListener("click", function (event) {
     const row = event.target.closest("[data-cart-id]");
     if (event.target.closest("[data-cart-delete]") && row) {
@@ -139,7 +162,11 @@
       location.href = "/customer/order-form.html?source=cart";
     }
   });
+
+  // 다른 파일에서 장바구니를 변경하면 현재 화면도 다시 그린다.
   document.addEventListener("cart:updated", render);
+
+  // 첫 진입 시 주문 가능한 상품을 모두 선택한 상태로 렌더링한다.
   currentItems().filter(available).forEach(function (item) { selected.add(item.id); });
   render();
 })();
