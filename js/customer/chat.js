@@ -19,6 +19,31 @@
       });
     }
 
+    // 상품 상세에서 문의를 시작하면 상품 카드와 기본 문의 문구를 자동으로 채운다.
+    const urlParams = new URLSearchParams(location.search);
+    const inquiryProductId = urlParams.get("productId") || urlParams.get("product_id");
+    if (inquiryProductId && chatMessages && chatInput) {
+      let productName = "딸기 생크림 케이크";
+      let productPrice = "35,000원";
+      if (inquiryProductId === "cake-custom-lettering") {
+        productName = "레터링 주문 케이크";
+        productPrice = "55,000원";
+      }
+
+      const productCardDiv = document.createElement("div");
+      productCardDiv.className = "chat-msg chat-msg--system";
+      productCardDiv.innerHTML = '<div class="chat-msg__content" style="background:#f0f9ff; border:1px solid #bae6fd;">' +
+        '<strong>📌 [상품 문의] 아래 상품에 대한 문의입니다.</strong><br>' +
+        '• 상품명: <strong>' + escapeHtml(productName) + '</strong> (' + productPrice + ')<br>' +
+        '<a class="btn btn--xs btn--outline" href="/customer/product-detail.html" style="margin-top:6px; display:inline-block;">상품 상세 보기</a>' +
+        '</div>';
+
+      chatMessages.appendChild(productCardDiv);
+      chatInput.value = "[" + productName + "] 관련 문의드립니다: ";
+      chatInput.focus();
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
     // 채팅 폼 제출 시 실제 전송 대신 대화 메시지 요소를 생성해 화면에 추가한다.
     if (chatForm && chatInput && chatMessages) {
       chatForm.addEventListener("submit", function (e) {
