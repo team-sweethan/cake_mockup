@@ -1,0 +1,37 @@
+(function () {
+  "use strict";
+
+  document.addEventListener("click", function (event) {
+    const statusButton = event.target.closest("[data-set-status]");
+    if (!statusButton || event.defaultPrevented) return;
+
+    const scope = statusButton.closest("tr") || statusButton.closest(".admin-action-panel");
+    const badge = scope && scope.querySelector("[data-status-badge]");
+    if (badge) {
+      badge.textContent = statusButton.dataset.setStatus;
+      badge.className = statusButton.dataset.statusClass || "badge badge--info";
+    }
+
+    window.alert("목업 상태가 ‘" + statusButton.dataset.setStatus + "’(으)로 변경되었습니다.");
+    toggleButton(statusButton);
+  });
+
+  function toggleButton(button) {
+    if (button.dataset.altLabel === undefined) return;
+
+    const currentLabel = button.textContent;
+    button.textContent = button.dataset.altLabel;
+    button.dataset.altLabel = currentLabel;
+    swapAttribute(button, "data-set-status", "data-alt-set-status");
+    swapAttribute(button, "data-status-class", "data-alt-status-class");
+    swapAttribute(button, "data-confirm", "data-alt-confirm");
+    swapAttribute(button, "class", "data-alt-class");
+  }
+
+  function swapAttribute(element, currentName, alternateName) {
+    const currentValue = element.getAttribute(currentName) || "";
+    const alternateValue = element.getAttribute(alternateName) || "";
+    element.setAttribute(currentName, alternateValue);
+    element.setAttribute(alternateName, currentValue);
+  }
+})();
