@@ -1,9 +1,16 @@
+<!-- 관리자 화면 상단에 공통으로 삽입되는 헤더 -->
 <header class="admin-header">
+  <!-- common.js가 현재 페이지의 data-page-title 값으로 제목을 변경 -->
   <strong class="admin-header__title" data-current-title>관리자 화면</strong>
+
+  <!-- 알림, 고객 화면 이동, 관리자 정보, 로그아웃 메뉴 -->
   <div class="cluster">
+    <!-- 읽지 않은 관리자 알림 개수를 배지로 표시 -->
     <a class="btn btn--outline" href="/admin/notifications.html" style="position:relative;">🔔 알림 <span class="badge badge--danger" style="margin-left:2px;">3</span></a>
     <a class="btn" href="/customer/main.html">고객 화면 이동</a>
     <span class="text-muted">관리자</span>
+
+    <!-- 목업 폼 제출 시 관리자 로그인 화면으로 이동 -->
     <form data-mock-form data-success-url="/admin/login.html"><button class="btn" type="submit" data-confirm="로그아웃하시겠습니까?">로그아웃</button></form>
   </div>
 </header>

@@ -1,7 +1,11 @@
+<!-- 고객 화면 상단에 공통으로 삽입되는 헤더 -->
 <header class="customer-header">
   <div class="customer-header__inner">
+    <!-- 브랜드 링크와 상품 분류 메뉴 -->
     <div class="customer-header__left">
       <a class="customer-header__brand" href="/customer/main.html">케이크 쇼핑몰</a>
+
+      <!-- 상품 유형별 목록 화면으로 이동하는 주요 메뉴 -->
       <nav class="customer-header__nav" aria-label="고객 주요 메뉴">
         <a href="/customer/product-list.html">전체 상품</a>
         <a href="/customer/product-list.html?type=normal">일반 케이크</a>
@@ -10,10 +14,14 @@
         <a href="/customer/product-list.html?type=season">시즌 상품</a>
       </nav>
     </div>
+
+    <!-- 검색, 커뮤니티, 알림, 장바구니, 회원 메뉴 -->
     <div class="customer-header__actions">
       <a class="btn" href="/customer/product-list.html">검색</a>
       <a class="btn" href="/customer/community-list.html">커뮤니티</a>
       <a class="btn" href="/customer/notification.html">알림</a>
+
+      <!-- customer.js가 data-cart-count를 기준으로 장바구니 수량을 갱신 -->
       <a class="btn" href="/customer/cart.html" data-cart-count>장바구니 (0)</a>
       <a class="btn" href="/customer/login.html">로그인</a>
       <a class="btn" href="/customer/mypage.html">마이페이지</a>
