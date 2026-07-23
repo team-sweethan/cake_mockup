@@ -11,7 +11,10 @@
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body data-page-title="커뮤니티">
+  <!-- 고객 공통 헤더를 불러오는 영역 -->
   <div data-include="/components/customer-header.html"></div>
+
+  <!-- 게시글 검색, 분류, 목록을 표시하는 핵심 콘텐츠 -->
   <main class="page-container">
     <div class="cluster cluster--between"><h1>커뮤니티</h1><a class="btn btn--primary" href="/customer/community-form.html">글쓰기</a></div>
     <div class="cluster section" data-select-group>
@@ -73,9 +76,17 @@
       <button class="btn" type="button">다음</button>
     </div>
   </main>
+
+  <!-- 고객 공통 푸터를 불러오는 영역 -->
   <div data-include="/components/customer-footer.html"></div>
+
+  <!-- 공통 HTML 조각을 불러오는 JavaScript -->
   <script src="/js/include.js"></script>
+
+  <!-- 선택 버튼과 공통 화면 동작 -->
   <script src="/js/common.js"></script>
+
+  <!-- 고객 화면 전용 동작 -->
   <script src="/js/customer.js"></script>
 </body>
 </html>

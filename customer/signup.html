@@ -11,7 +11,10 @@
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body data-page-title="회원가입">
+  <!-- 고객 공통 헤더를 불러오는 영역 -->
   <div data-include="/components/customer-header.html"></div>
+
+  <!-- 약관 동의와 회원정보 입력 폼을 표시하는 핵심 콘텐츠 -->
   <main class="page-container page-container--form">
     <h1>회원가입</h1><form class="panel" data-mock-form data-success-url="/customer/login.html">
       <section class="section"><h2 class="section-title">약관 동의</h2><div class="panel stack terms-panel"><label class="choice"><input type="checkbox" required> [필수] 이용약관 동의</label><label class="choice"><input type="checkbox" required> [필수] 개인정보 처리방침 동의</label><label class="choice"><input type="checkbox"> [선택] 마케팅 정보 수신 동의</label><hr class="divider"><label class="choice"><input type="checkbox" data-check-all> 전체 동의</label></div><p class="note">필수 약관 미동의 시 가입 불가 메시지 표시</p></section>
@@ -23,9 +26,17 @@
       <div class="error-box">입력 오류 메시지 영역</div><button class="btn btn--primary btn--block" type="submit">가입하기</button>
     </form>
   </main>
+
+  <!-- 고객 공통 푸터를 불러오는 영역 -->
   <div data-include="/components/customer-footer.html"></div>
+
+  <!-- 공통 HTML 조각을 불러오는 JavaScript -->
   <script src="/js/include.js"></script>
+
+  <!-- 전체 동의, 폼 검증 등 공통 동작 -->
   <script src="/js/common.js"></script>
+
+  <!-- 고객 화면 전용 동작 -->
   <script src="/js/customer.js"></script>
 </body>
 </html>

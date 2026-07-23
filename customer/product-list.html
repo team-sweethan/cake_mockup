@@ -11,7 +11,10 @@
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body data-page-title="상품 목록">
+  <!-- 고객 공통 헤더를 불러오는 영역 -->
   <div data-include="/components/customer-header.html"></div>
+
+  <!-- 상품 검색, 필터, 정렬, 목록을 표시하는 핵심 콘텐츠 -->
   <main class="page-container ">
     <h1>상품 목록</h1><form class="cluster section" role="search"><label class="visually-hidden" for="product-search">상품명 검색</label><input class="form-control" id="product-search" type="search" placeholder="상품명 검색" style="flex:1"><button class="btn btn--primary" type="submit">검색</button></form>
     <div class="layout-sidebar"><aside class="filter-panel"><h2 class="section-title">필터</h2><div class="form-group"><strong class="form-label">상품 유형</strong><div class="filter-options"><label class="choice"><input type="radio" name="type" checked> 전체</label><label class="choice"><input type="radio" name="type"> 일반 케이크</label><label class="choice"><input type="radio" name="type"> 주문 제작</label><label class="choice"><input type="radio" name="type"> 당일 픽업</label><label class="choice"><input type="radio" name="type"> 시즌 상품</label></div></div><div class="form-group"><strong class="form-label">가격대</strong><div class="price-range"><input class="form-control" aria-label="최소 가격" value="0원"><span>~</span><input class="form-control" aria-label="최대 가격" value="100,000원"></div></div><div class="form-group"><strong class="form-label">판매 상태</strong><div class="stack"><label class="choice"><input type="radio" name="sale" checked> 전체</label><label class="choice"><input type="radio" name="sale"> 판매 중</label><label class="choice"><input type="radio" name="sale"> 품절</label><label class="choice"><input type="radio" name="sale"> 판매 중지</label></div></div><label class="choice form-group"><input type="checkbox"> 픽업 가능 상품만</label><button class="btn btn--block" type="reset">필터 초기화</button></aside>
@@ -25,9 +28,17 @@
       </div><div class="panel panel--dashed text-muted" style="text-align:center;margin-top:12px">검색 결과 없음 상태 (조건에 맞는 상품이 없습니다)</div><nav class="cluster" aria-label="페이지 이동" style="justify-content:center;margin-top:16px"><a class="btn" href="#">이전</a><a class="btn is-active" href="#">1</a><a class="btn" href="#">2</a><a class="btn" href="#">3</a><a class="btn" href="#">4</a><a class="btn" href="#">5</a><a class="btn" href="#">다음</a></nav></section>
     </div>
   </main>
+
+  <!-- 고객 공통 푸터를 불러오는 영역 -->
   <div data-include="/components/customer-footer.html"></div>
+
+  <!-- 공통 HTML 조각을 불러오는 JavaScript -->
   <script src="/js/include.js"></script>
+
+  <!-- 정렬 선택과 공통 화면 동작 -->
   <script src="/js/common.js"></script>
+
+  <!-- 고객 화면 전용 동작 -->
   <script src="/js/customer.js"></script>
 </body>
 </html>

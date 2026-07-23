@@ -11,7 +11,10 @@
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body data-page-title="로그인">
+  <!-- 고객 공통 헤더를 불러오는 영역 -->
   <div data-include="/components/customer-header.html"></div>
+
+  <!-- 로그인 폼과 비밀번호 찾기 모달을 표시하는 핵심 콘텐츠 -->
   <main class="page-container page-container--form">
     <h1>로그인</h1><form class="panel" data-mock-form data-success-url="/customer/main.html">
       <div class="form-group"><label class="form-label" for="login-email">이메일 <span class="required">*</span></label><input class="form-control" id="login-email" type="email" placeholder="example@email.com" required></div>
@@ -25,9 +28,17 @@
     </form>
     <div class="modal" id="password-modal" hidden><div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="password-title"><h2 id="password-title">비밀번호 찾기</h2><p class="text-muted">가입한 이메일로 재설정 안내를 보내는 목업입니다.</p><div class="cluster"><button class="btn btn--primary" type="button" data-modal-close>확인</button></div></div></div>
   </main>
+
+  <!-- 고객 공통 푸터를 불러오는 영역 -->
   <div data-include="/components/customer-footer.html"></div>
+
+  <!-- 공통 HTML 조각을 불러오는 JavaScript -->
   <script src="/js/include.js"></script>
+
+  <!-- 폼 검증과 모달 등 공통 동작 -->
   <script src="/js/common.js"></script>
+
+  <!-- 고객 화면 전용 동작 -->
   <script src="/js/customer.js"></script>
 </body>
 </html>

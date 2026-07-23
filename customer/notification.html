@@ -11,7 +11,10 @@
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body data-page-title="알림">
+  <!-- 고객 공통 헤더를 불러오는 영역 -->
   <div data-include="/components/customer-header.html"></div>
+
+  <!-- 주문과 서비스 알림 목록을 표시하는 핵심 콘텐츠 -->
   <main class="page-container page-container--narrow">
     <div class="cluster cluster--between"><h1>알림</h1><button class="btn" type="button" data-read-all>전체 읽음</button></div><div class="stack">
       <article class="notification-item is-unread"><div class="cluster" style="align-items:flex-start"><span class="notification-dot" aria-hidden="true"></span><div><span class="badge">주문 승인</span><p>레터링 케이크 주문이 승인되었습니다.</p><time class="text-muted">10분 전</time></div></div><a class="btn" href="/customer/order-detail.html">상세</a></article>
@@ -19,9 +22,17 @@
       <article class="notification-item"><div><span class="badge">제작 시작</span><p>딸기 케이크 제작을 시작했습니다.</p><time class="text-muted">어제</time></div><a class="btn" href="/customer/order-detail.html">상세</a></article><article class="notification-item"><div><span class="badge">픽업 준비</span><p>초코 케이크 픽업 준비가 완료되었습니다.</p><time class="text-muted">2일 전</time></div><a class="btn" href="/customer/order-detail.html">상세</a></article><article class="notification-item"><div><span class="badge">취소 완료</span><p>마카롱 케이크 취소 및 환불이 처리되었습니다.</p><time class="text-muted">1주일 전</time></div><a class="btn" href="/customer/order-detail.html">상세</a></article><article class="notification-item"><div><span class="badge">주문 거절</span><p>레터링 케이크 제작 요청이 거절되었습니다. 사유: 일정 불가</p><time class="text-muted">1주일 전</time></div><a class="btn" href="/customer/order-detail.html">상세</a></article>
     </div>
   </main>
+
+  <!-- 고객 공통 푸터를 불러오는 영역 -->
   <div data-include="/components/customer-footer.html"></div>
+
+  <!-- 공통 HTML 조각을 불러오는 JavaScript -->
   <script src="/js/include.js"></script>
+
+  <!-- 공통 화면 동작 -->
   <script src="/js/common.js"></script>
+
+  <!-- 알림 전체 읽음 등 고객 화면 전용 동작 -->
   <script src="/js/customer.js"></script>
 </body>
 </html>

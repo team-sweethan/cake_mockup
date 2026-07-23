@@ -11,13 +11,24 @@
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body data-page-title="쿠폰함">
+  <!-- 고객 공통 헤더를 불러오는 영역 -->
   <div data-include="/components/customer-header.html"></div>
+
+  <!-- 보유 쿠폰과 사용 상태를 표시하는 핵심 콘텐츠 -->
   <main class="page-container page-container--narrow">
     <h1>내 쿠폰함</h1><div class="cluster section" data-select-group><button class="btn is-active" data-select type="button">사용 가능</button><button class="btn" data-select type="button">사용 완료</button><button class="btn" data-select type="button">기간 만료</button></div><div class="stack"><article class="coupon-card"><div class="cluster cluster--between"><div><strong>첫 주문 할인 쿠폰</strong><p style="font-size:16px;font-weight:700">5,000원 할인</p><p class="text-muted">30,000원 이상 구매 시</p></div><span class="badge badge--success">사용 가능</span></div><p class="text-muted">유효기간: 2025.03.31</p></article><article class="coupon-card"><div class="cluster cluster--between"><div><strong>10% 할인 쿠폰</strong><p style="font-size:16px;font-weight:700">10% 할인 (최대 10,000원)</p><p class="text-muted">20,000원 이상 구매 시</p></div><span class="badge badge--success">사용 가능</span></div><p class="text-muted">유효기간: 2025.02.28</p></article><article class="coupon-card" style="opacity:.5"><div class="cluster cluster--between"><div><strong>생일 축하 쿠폰</strong><p style="font-size:16px;font-weight:700">15% 할인</p><p class="text-muted">최소 주문 금액 없음</p></div><span class="badge">사용 완료</span></div><p class="text-muted">유효기간: 2025.01.31</p></article></div>
   </main>
+
+  <!-- 고객 공통 푸터를 불러오는 영역 -->
   <div data-include="/components/customer-footer.html"></div>
+
+  <!-- 공통 HTML 조각을 불러오는 JavaScript -->
   <script src="/js/include.js"></script>
+
+  <!-- 선택 버튼과 공통 화면 동작 -->
   <script src="/js/common.js"></script>
+
+  <!-- 고객 화면 전용 동작 -->
   <script src="/js/customer.js"></script>
 </body>
 </html>

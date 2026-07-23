@@ -11,7 +11,10 @@
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body data-page-title="장바구니">
+  <!-- 고객 공통 헤더를 불러오는 영역 -->
   <div data-include="/components/customer-header.html"></div>
+
+  <!-- 장바구니 상품과 주문 금액을 표시하는 핵심 콘텐츠 -->
   <main class="page-container">
     <h1>장바구니</h1>
     <div class="cart-layout" data-cart-root>
@@ -41,10 +44,20 @@
       </aside>
     </div>
   </main>
+
+  <!-- 고객 공통 푸터를 불러오는 영역 -->
   <div data-include="/components/customer-footer.html"></div>
+
+  <!-- 공통 HTML 조각을 불러오는 JavaScript -->
   <script src="/js/include.js"></script>
+
+  <!-- 수량, 탭, 모달 등 공통 동작 -->
   <script src="/js/common.js"></script>
+
+  <!-- 고객 화면 공통 동작과 장바구니 개수 관리 -->
   <script src="/js/customer.js"></script>
+
+  <!-- 장바구니 상품 렌더링과 선택·수량 변경 처리 -->
   <script src="/js/cart.js"></script>
 </body>
 </html>
