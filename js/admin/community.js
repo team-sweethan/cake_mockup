@@ -17,7 +17,6 @@
     toggleButton(statusButton);
   });
 
-  // 현재 버튼과 대체 상태의 문구·속성을 서로 바꿔 다음 동작을 준비한다.
   function toggleButton(button) {
     if (button.dataset.altLabel === undefined) return;
 
@@ -30,7 +29,6 @@
     swapAttribute(button, "class", "data-alt-class");
   }
 
-  // 현재 속성값과 data-alt-* 속성값을 맞바꾼다.
   function swapAttribute(element, currentName, alternateName) {
     const currentValue = element.getAttribute(currentName) || "";
     const alternateValue = element.getAttribute(alternateName) || "";

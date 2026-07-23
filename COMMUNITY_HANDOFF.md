@@ -4,7 +4,7 @@
 
 - `main`에서 받은 기존 공용 파일은 수정하지 않았습니다.
 - 기존 CSS와 공용 컴포넌트를 재사용했습니다.
-- 관리자 커뮤니티 동작은 기존 `js/admin/admin.js`를 변경하지 않고 `js/admin/community-admin.js`로 분리했습니다.
+- 관리자 커뮤니티 동작은 공통 관리자 기능과 분리된 `js/admin/community.js`에서 처리합니다.
 
 ## 추가된 파일
 
@@ -21,7 +21,7 @@
 
 ### JavaScript
 
-- `js/admin/community-admin.js`: 관리자 게시글 제재·해제 상태를 표현하는 커뮤니티 전용 목업 동작
+- `js/admin/community.js`: 관리자 게시글 제재·해제 상태를 표현하는 커뮤니티 전용 목업 동작
 
 ## 프론트엔드 연결 요청
 

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  // 장바구니 화면과 customer.js가 공개한 저장소 API가 있을 때만 실행한다.
+  // 장바구니 화면과 cart-store.js가 공개한 저장소 API가 있을 때만 실행한다.
   const root = document.querySelector("[data-cart-root]");
   if (!root || !window.CakeCart) return;
 
@@ -62,7 +62,7 @@
       '<div class="cluster cart-item__bottom">' + controls + '<strong class="cart-item__price">' + money(unitPrice(item) * Number(item.quantity)) + "</strong></div></div></article>";
   }
 
-  // customer.js의 CakeCart API에서 상품을 읽고 주문 가능한 항목을 구분한다.
+  // cart-store.js의 CakeCart API에서 상품을 읽고 주문 가능한 항목을 구분한다.
   function currentItems() { return window.CakeCart.read(); }
   function selectableItems(items) { return items.filter(available); }
   function selectedItems(items) { return items.filter(function (item) { return selected.has(item.id) && available(item); }); }
@@ -137,12 +137,12 @@
     }
     const pickup = event.target.closest("[data-cart-pickup]");
     if (pickup && row) {
-      try { sessionStorage.setItem("cakeShopCartPickupTarget", row.dataset.cartId); } catch (error) { /* 세션 저장소 미지원 */ }
+      window.CakeCart.setPickupTarget(row.dataset.cartId);
       location.href = "/customer/pickup-setting.html?intent=cart-edit";
     }
     const customEdit = event.target.closest("[data-cart-custom-edit]");
     if (customEdit && row) {
-      try { sessionStorage.setItem("cakeShopCartPickupTarget", row.dataset.cartId); } catch (error) { /* 세션 저장소 미지원 */ }
+      window.CakeCart.setPickupTarget(row.dataset.cartId);
       location.href = "/customer/custom-option.html?intent=cart-edit";
     }
     if (event.target.closest("[data-cart-delete-selected]")) {

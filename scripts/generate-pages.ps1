@@ -1,7 +1,8 @@
 $ErrorActionPreference = 'Stop'
 $root = if ($PSScriptRoot) { Split-Path -Parent $PSScriptRoot } else { Join-Path (Get-Location) 'html-mockup' }
 
-function New-CustomerPage([string]$File, [string]$Title, [string]$Body, [string]$ExtraClass = '') {
+function New-CustomerPage([string]$File, [string]$Title, [string]$Body, [string]$ExtraClass = '', [string[]]$FeatureScripts = @()) {
+  $featureScriptTags = ($FeatureScripts | ForEach-Object { "  <script src=`"/js/customer/$_.js`"></script>" }) -join "`r`n"
   $html = @"
 <!doctype html>
 <html lang="ko">
@@ -23,7 +24,9 @@ $Body
   <div data-include="/components/customer-footer.html"></div>
   <script src="/js/include.js"></script>
   <script src="/js/common.js"></script>
-  <script src="/js/customer/customer.js"></script>
+  <script src="/js/customer/cart-store.js"></script>
+$featureScriptTags
+  <script src="/js/customer/notification.js"></script>
 </body>
 </html>
 "@
@@ -56,7 +59,8 @@ $Body
   </div>
   <script src="/js/include.js"></script>
   <script src="/js/common.js"></script>
-  <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/status.js"></script>
+  <script src="/js/admin/notification.js"></script>
 </body>
 </html>
 "@
@@ -106,7 +110,7 @@ $body = @'
       <div class="error-box">입력 오류 메시지 영역</div><button class="btn btn--primary btn--block" type="submit">가입하기</button>
     </form>
 '@
-New-CustomerPage 'signup' '회원가입' $body 'page-container--form'
+New-CustomerPage 'signup' '회원가입' $body 'page-container--form' @('account')
 
 $body = @'
     <h1>상품 목록</h1><form class="cluster section" role="search"><label class="visually-hidden" for="product-search">상품명 검색</label><input class="form-control" id="product-search" type="search" placeholder="상품명 검색" style="flex:1"><button class="btn btn--primary" type="submit">검색</button></form>
@@ -131,7 +135,7 @@ $body = @'
       <div class="stack"><div class="cluster"><a class="btn btn--primary" href="/customer/pickup-setting.html">픽업 일시 선택</a><span class="note">일반 상품 버튼</span></div><div class="cluster"><a class="btn" href="/customer/custom-option.html">제작 옵션 선택</a><span class="note">주문 제작 상품 버튼</span></div></div></div></section>
     <section class="section"><h2 class="section-title">후기</h2><div class="cluster"><strong style="font-size:24px">4.5</strong><span class="text-muted">★★★★★ (28개 후기)</span></div><div class="stack"><article class="panel"><div class="cluster cluster--between text-muted"><span>김OO | ★★★★★</span><time>2025.01.15</time></div><p>맛있고 예뻐요.</p></article><article class="panel"><div class="cluster cluster--between text-muted"><span>이OO | ★★★★☆</span><time>2025.01.10</time></div><p>달지 않고 좋아요.</p></article><article class="panel"><div class="cluster cluster--between text-muted"><span>박OO | ★★★★★</span><time>2025.01.05</time></div><p>픽업이 편리했습니다.</p></article></div></section>
 '@
-New-CustomerPage 'product-detail' '상품 상세' $body
+New-CustomerPage 'product-detail' '상품 상세' $body '' @('product')
 
 $body = @'
     <h1>픽업 일시 선택</h1><section class="section"><h2 class="section-title">선택 상품</h2><div class="panel cluster"><div class="placeholder-image placeholder-image--sm">상품 이미지</div><div><strong>딸기 생크림 케이크</strong><p class="text-muted">35,000원</p><div class="cluster" data-quantity><button class="btn" type="button" data-quantity-change="-1">−</button><output class="panel" data-quantity-value>1</output><button class="btn" type="button" data-quantity-change="1">+</button></div></div></div></section>
@@ -139,7 +143,7 @@ $body = @'
     <section class="section"><h2 class="section-title">픽업 시간 선택</h2><div class="panel grid grid--4" data-select-group><button class="btn" data-select type="button">10:00</button><button class="btn" data-select type="button">11:00</button><button class="btn btn--disabled" disabled type="button">12:00</button><button class="btn btn--disabled" disabled type="button">13:00</button><button class="btn" data-select type="button">14:00</button><button class="btn" data-select type="button">15:00</button><button class="btn" data-select type="button">16:00</button><button class="btn" data-select type="button">17:00</button><p class="note">비활성 = 선택 불가 시간 (마감/휴무)</p></div></section>
     <section class="section"><h2 class="section-title">예상 금액</h2><div class="panel"><div class="data-row"><span class="data-row__label">상품 금액</span><span>35,000원 × 1개</span></div><div class="data-row"><span class="data-row__label">예상 합계</span><strong>35,000원</strong></div></div></section><div class="panel panel--dashed text-muted section">비로그인 상태: 로그인 페이지 이동 후 이전 화면 복귀 (복귀: 픽업 일시 선택)</div><a class="btn btn--primary" href="/customer/order-form.html">주문서 작성하기</a>
 '@
-New-CustomerPage 'pickup-setting' '일반 주문 설정' $body 'page-container--narrow'
+New-CustomerPage 'pickup-setting' '일반 주문 설정' $body 'page-container--narrow' @('pickup')
 
 $body = @'
     <h1>주문 제작 옵션 입력</h1><section class="section"><h2 class="section-title">상품 정보</h2><div class="panel cluster"><div class="placeholder-image placeholder-image--sm">상품 이미지</div><div><strong>레터링 주문 케이크</strong><p class="text-muted">기본 55,000원</p></div></div></section>
@@ -151,7 +155,7 @@ $body = @'
     </div></section><section class="section"><h2 class="section-title">픽업 일시 선택</h2><div class="panel grid grid--2"><div class="form-group"><label class="form-label" for="custom-date">픽업 날짜 <span class="required">*</span></label><input class="form-control" id="custom-date" type="date" required></div><div class="form-group"><label class="form-label" for="custom-time">픽업 시간 <span class="required">*</span></label><select class="form-control" id="custom-time" required><option value="">시간 선택</option><option>14:00</option><option>15:00</option></select></div><p class="note">제작 기간: 최소 3일 이상 여유 필요</p></div></section>
     <section class="section"><h2 class="section-title">예상 금액</h2><div class="panel"><div class="data-row"><span class="data-row__label">기본 금액</span><span>55,000원</span></div><div class="data-row"><span class="data-row__label">크기 추가</span><span>+5,000원 (2호)</span></div><div class="data-row"><span class="data-row__label">맛 추가</span><span>+2,000원 (초코)</span></div><div class="data-row"><span class="data-row__label">색상 추가</span><span>+2,000원 (핑크)</span></div><div class="data-row"><span class="data-row__label">예상 합계</span><strong>64,000원</strong></div></div></section><button class="btn btn--primary" type="submit">제작 요청하기</button></form>
 '@
-New-CustomerPage 'custom-option' '주문 제작 옵션' $body 'page-container--narrow'
+New-CustomerPage 'custom-option' '주문 제작 옵션' $body 'page-container--narrow' @('custom-order')
 
 $body = @'
     <h1>제작 요청 확인</h1><section class="section"><h2 class="section-title">요청 정보</h2><div class="panel"><div class="data-row"><span class="data-row__label">요청 번호</span><span>REQ-20250115-001</span></div><div class="data-row"><span class="data-row__label">요청 일시</span><span>2025.01.15 14:30</span></div><div class="data-row"><span class="data-row__label">현재 상태</span><span><span class="badge badge--warning">승인 대기</span> <span class="note">승인 / 거절로 변경됨</span></span></div></div></section>
@@ -167,7 +171,7 @@ $body = @'
       <section><h2 class="section-title">쿠폰 선택</h2><div class="panel"><div class="form-group"><label class="form-label" for="coupon-select">사용할 쿠폰</label><select class="form-control" id="coupon-select"><option>쿠폰을 선택하세요</option><option>첫 주문 할인 쿠폰</option><option>10% 할인 쿠폰</option></select></div><div class="stack"><div class="panel cluster cluster--between"><div><strong>첫 주문 할인 쿠폰</strong><p class="text-muted">5,000원 할인 | 최소 30,000원 이상</p></div><button class="btn" type="button" data-coupon-select>사용</button></div><div class="panel cluster cluster--between"><div><strong>10% 할인 쿠폰</strong><p class="text-muted">10% 할인 | 최소 20,000원 이상</p></div><button class="btn" type="button" data-coupon-select>사용</button></div></div></div></section></div>
       <aside class="order-summary"><h2 class="section-title">결제 금액</h2><div class="data-row"><span class="data-row__label">상품 금액</span><span>35,000원</span></div><div class="data-row"><span class="data-row__label">옵션 추가</span><span>0원</span></div><div class="data-row"><span class="data-row__label">쿠폰 할인</span><span data-discount>-5,000원</span></div><div class="data-row"><span class="data-row__label">최종 결제 금액</span><strong data-total>30,000원</strong></div><button class="btn btn--primary btn--block" type="submit" style="margin-top:12px">결제하기</button></aside></form>
 '@
-New-CustomerPage 'order-form' '주문서·쿠폰' $body
+New-CustomerPage 'order-form' '주문서·쿠폰' $body '' @('order-form')
 
 $body = @'
     <h1>결제</h1><form data-mock-form data-success-url="/customer/order-complete.html"><section class="section"><h2 class="section-title">주문 요약</h2><div class="panel"><div class="data-row"><span class="data-row__label">상품</span><span>딸기 생크림 케이크 × 1</span></div><div class="data-row"><span class="data-row__label">픽업 일시</span><span>2025.01.17 (금) 14:00</span></div><div class="data-row"><span class="data-row__label">쿠폰 할인</span><span>-5,000원</span></div><div class="data-row"><span class="data-row__label">최종 결제 금액</span><strong>30,000원</strong></div></div></section>

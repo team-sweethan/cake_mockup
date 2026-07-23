@@ -89,10 +89,19 @@ CSS 디자인에는 ID 선택자를 쓰지 않았습니다. ID는 label 연결, 
 
 - `include.js`: 공통 HTML fetch include와 실패 예외 처리
 - `common.js`: 수량 증감, 탭·필터 선택, 모달, 확인창, 필수 입력 오류, 관리자 현재 메뉴
-- `customer/customer.js`: 쿠폰 선택, 알림 전체 읽음, 약관 전체 선택
+- `customer/cart-store.js`: 장바구니와 픽업 편집 상태 저장
+- `customer/product.js`: 상품 상세의 주문 시작과 장바구니 추가
+- `customer/pickup.js`: 일반 상품 픽업 설정
+- `customer/custom-order.js`: 주문 제작 옵션과 장바구니 저장
+- `customer/order-form.js`: 주문 상품과 쿠폰 금액 처리
+- `customer/chat.js`: 고객 채팅 메시지와 주문 카드 이동
+- `customer/notification.js`: 고객 알림 읽음과 토스트
+- `customer/account.js`: 회원가입 약관 전체 동의
 - `customer/cart.js`: 장바구니 상품 렌더링, 선택, 수량 변경, 주문 이동
-- `admin/admin.js`: 주문·제작 상태 목업 변경
-- `admin/community-admin.js`: 커뮤니티 게시글 제재·해제 상태 변경
+- `admin/status.js`: 주문·제작 상태 목업 변경
+- `admin/chat.js`: 관리자 채팅과 제작 승인·거절
+- `admin/notification.js`: 관리자 토스트 알림
+- `admin/community.js`: 커뮤니티 게시글 제재·해제 상태 변경
 
 JavaScript가 꺼져 있어도 기본 콘텐츠, 실제 링크, 폼, 표와 레이아웃은 표시됩니다.
 

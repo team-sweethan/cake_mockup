@@ -1,17 +1,6 @@
 (function () {
   "use strict";
 
-  // data-set-status 버튼으로 같은 행이나 패널의 관리자 상태 배지를 갱신한다.
-  document.addEventListener("click", function (event) {
-    const status = event.target.closest("[data-set-status]");
-    if (!status) return;
-    const scope = status.closest("tr") || status.closest(".panel");
-    const badge = scope && scope.querySelector("[data-status-badge]");
-    if (badge) { badge.textContent = status.dataset.setStatus; badge.className = "badge badge--info"; }
-    window.alert("목업 상태가 ‘" + status.dataset.setStatus + "’(으)로 변경되었습니다.");
-  });
-
-  // DOM이 준비되면 현재 화면에 존재하는 관리자 전용 기능만 초기화한다.
   document.addEventListener("DOMContentLoaded", function () {
     const quickSelect = document.getElementById("quickTemplateSelect");
     const chatInput = document.getElementById("adminChatInput");
@@ -70,7 +59,6 @@
     const btnApprove = document.getElementById("btnApproveOrder");
     const btnReject = document.getElementById("btnRejectOrder");
     const badge001 = document.getElementById("orderStatusBadge001");
-    const actionBtns001 = document.getElementById("orderActionBtns001");
 
     if (btnApprove && chatMessages) {
       btnApprove.addEventListener("click", function () {
@@ -105,7 +93,7 @@
     // 우측 연동 주문 카드 클릭 시 중앙 대화창 내부 해당 위치로 스크롤 이동
     document.querySelectorAll(".admin-order-item[data-scroll-to]").forEach(function (item) {
       item.addEventListener("click", function (e) {
-        if (e.target.closest("button") || e.target.closest("a")) return; // 버튼/링크 클릭 시 스크롤 이동 예외
+        if (e.target.closest("button") || e.target.closest("a")) return;
         const targetId = this.dataset.scrollTo;
         const targetElem = document.getElementById(targetId);
         if (targetElem && chatMessages) {
@@ -118,44 +106,10 @@
             behavior: "smooth"
           });
           targetElem.style.transition = "background-color 0.5s";
-          targetElem.style.backgroundColor = "#fef08a"; // 노란색 하이라이트 효과
+          targetElem.style.backgroundColor = "#fef08a";
           setTimeout(function () { targetElem.style.backgroundColor = ""; }, 1500);
         }
       });
     });
-
-    // 실시간 토스트 알림 팝업 기능
-    function showAdminToast(message, linkUrl) {
-      let container = document.querySelector(".toast-container");
-      if (!container) {
-        container = document.createElement("div");
-        container.className = "toast-container";
-        document.body.appendChild(container);
-      }
-
-      const toast = document.createElement("div");
-      toast.className = "toast-item";
-      toast.innerHTML = '<span>' + message + '</span><span style="font-size:11px; opacity:0.8;">[이동 ➔]</span>';
-
-      if (linkUrl) {
-        toast.addEventListener("click", function () {
-          location.href = linkUrl;
-        });
-      }
-
-      container.appendChild(toast);
-      setTimeout(function () { toast.classList.add("is-show"); }, 50);
-
-      // 4초 후 부드럽게 사라짐
-      setTimeout(function () {
-        toast.classList.remove("is-show");
-        setTimeout(function () { toast.remove(); }, 400);
-      }, 4000);
-    }
-
-    // 관리자 페이지 접속 1.2초 후 토스트 알림 목업 자동 시연
-    setTimeout(function () {
-      showAdminToast("💬 [신규 채팅 문의] 김철수: 파란색 레터링 가능한가요?", "/admin/chats.html");
-    }, 1200);
   });
 })();
