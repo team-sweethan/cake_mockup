@@ -11,10 +11,15 @@
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body data-page-title="커뮤니티">
+  <!-- 관리자 사이드바와 콘텐츠를 배치하는 전체 레이아웃 -->
   <div class="admin-layout">
+    <!-- 관리자 공통 사이드바를 불러오는 영역 -->
     <div class="admin-sidebar-slot" data-include="/components/admin-sidebar.html"></div>
     <div class="admin-main">
+      <!-- 관리자 공통 헤더를 불러오는 영역 -->
       <div data-include="/components/admin-header.html"></div>
+
+      <!-- 게시글 검색, 목록, 제재 상태를 관리하는 핵심 콘텐츠 -->
       <main class="admin-content">
         <h1 class="admin-page-title">커뮤니티 관리</h1>
         <form class="admin-toolbar">
@@ -63,8 +68,14 @@
       </main>
     </div>
   </div>
+
+  <!-- 공통 HTML 조각을 불러오는 JavaScript -->
   <script src="/js/include.js"></script>
+
+  <!-- 확인창과 공통 화면 동작 -->
   <script src="/js/common.js"></script>
+
+  <!-- 커뮤니티 게시글 제재·해제 처리 -->
   <script src="/js/community-admin.js"></script>
 </body>
 </html>

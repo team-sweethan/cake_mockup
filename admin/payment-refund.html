@@ -11,17 +11,28 @@
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body data-page-title="결제·환불">
+  <!-- 관리자 사이드바와 콘텐츠를 배치하는 전체 레이아웃 -->
   <div class="admin-layout">
+    <!-- 관리자 공통 사이드바를 불러오는 영역 -->
     <div class="admin-sidebar-slot" data-include="/components/admin-sidebar.html"></div>
     <div class="admin-main">
+      <!-- 관리자 공통 헤더를 불러오는 영역 -->
       <div data-include="/components/admin-header.html"></div>
+
+      <!-- 결제 내역과 취소·환불 요청을 관리하는 핵심 콘텐츠 -->
       <main class="admin-content">
         <h1 class="admin-page-title">결제 · 환불 관리</h1><div class="cluster section" data-select-group><button class="btn is-active" data-select type="button">전체</button><button class="btn" data-select type="button">결제 완료</button><button class="btn" data-select type="button">취소 요청</button><button class="btn" data-select type="button">환불 처리 중</button><button class="btn" data-select type="button">환불 완료</button></div><div class="table-wrap section"><table class="data-table"><thead><tr><th>결제번호</th><th>주문번호</th><th>회원</th><th>결제 수단</th><th>금액</th><th>상태</th><th>결제 일시</th><th>관리</th></tr></thead><tbody><tr><td>PAY-001</td><td>ORD-002</td><td>이영희</td><td>카카오페이</td><td>35,000원</td><td><span class="badge badge--success">결제 완료</span></td><td>01.10 14:30</td><td><button class="btn" type="button">상세</button></td></tr><tr><td>PAY-002</td><td>ORD-003</td><td>박민수</td><td>신용카드</td><td>40,000원</td><td><span class="badge badge--warning">취소 요청</span></td><td>01.05 11:00</td><td><button class="btn" type="button">상세</button></td></tr><tr><td>PAY-003</td><td>ORD-001</td><td>홍길동</td><td>네이버페이</td><td>64,000원</td><td><span class="badge badge--warning">결제 대기</span></td><td>01.15 14:30</td><td><button class="btn" type="button">상세</button></td></tr></tbody></table></div><section><h2 class="section-title">취소·환불 요청 처리</h2><div class="panel"><div class="grid grid--2"><div><div class="data-row"><span class="data-row__label">결제번호</span><span>PAY-002</span></div><div class="data-row"><span class="data-row__label">주문번호</span><span>ORD-003</span></div><div class="data-row"><span class="data-row__label">회원</span><span>박민수 (park@example.com)</span></div><div class="data-row"><span class="data-row__label">결제 금액</span><span>40,000원</span></div><div class="data-row"><span class="data-row__label">취소 사유</span><span>개인 사정으로 픽업 불가</span></div></div><div><div class="data-row"><span class="data-row__label">취소 요청일</span><span>2025.01.08 10:00</span></div><div class="data-row"><span class="data-row__label">픽업일</span><span>2025.01.10 15:00</span></div><div class="data-row"><span class="data-row__label">환불 정책</span><span>픽업 2일 전: 50% 환불</span></div><div class="data-row"><span class="data-row__label">환불 예상액</span><strong>20,000원</strong></div></div></div><div class="cluster" style="margin-top:12px"><button class="btn btn--primary" type="button" data-confirm="20,000원을 환불 처리하시겠습니까?">환불 처리</button><button class="btn btn--danger" type="button" data-confirm="취소 요청을 거절하시겠습니까?">취소 거절</button></div></div></section>
       </main>
     </div>
   </div>
+
+  <!-- 공통 HTML 조각을 불러오는 JavaScript -->
   <script src="/js/include.js"></script>
+
+  <!-- 확인창과 공통 화면 동작 -->
   <script src="/js/common.js"></script>
+
+  <!-- 결제·환불 상태 변경 등 관리자 화면 전용 동작 -->
   <script src="/js/admin.js"></script>
 </body>
 </html>

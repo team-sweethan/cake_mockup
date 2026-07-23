@@ -11,17 +11,28 @@
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body data-page-title="후기">
+  <!-- 관리자 사이드바와 콘텐츠를 배치하는 전체 레이아웃 -->
   <div class="admin-layout">
+    <!-- 관리자 공통 사이드바를 불러오는 영역 -->
     <div class="admin-sidebar-slot" data-include="/components/admin-sidebar.html"></div>
     <div class="admin-main">
+      <!-- 관리자 공통 헤더를 불러오는 영역 -->
       <div data-include="/components/admin-header.html"></div>
+
+      <!-- 후기 검색, 공개 상태, 신고 내역을 관리하는 핵심 콘텐츠 -->
       <main class="admin-content">
         <h1 class="admin-page-title">후기 관리</h1><form class="admin-toolbar"><input class="form-control" aria-label="작성자 검색" placeholder="작성자 검색"><input class="form-control" aria-label="상품명 검색" placeholder="상품명 검색"><select class="form-control" aria-label="평점"><option>평점 전체</option><option>5점</option><option>4점</option><option>3점 이하</option></select><button class="btn" type="submit">검색</button></form><div class="table-wrap"><table class="data-table"><thead><tr><th>작성자</th><th>상품명</th><th>평점</th><th>내용 미리보기</th><th>작성일</th><th>관리</th></tr></thead><tbody><tr><td>홍길동</td><td>딸기 생크림 케이크</td><td>★★★★★ 5.0</td><td>맛있고 예뻐요. 다음에도 주문할게요.</td><td>2025.01.15</td><td><button class="btn" type="button">상세보기</button> <button class="btn btn--danger" type="button">숨김</button> <button class="btn btn--danger" type="button" data-confirm="후기를 삭제하시겠습니까?">삭제</button></td></tr><tr><td>이영희</td><td>레터링 케이크</td><td>★★★★☆ 4.0</td><td>레터링이 예쁘게 나왔어요. 조금...</td><td>2025.01.10</td><td><button class="btn" type="button">상세보기</button> <button class="btn btn--danger" type="button">숨김</button> <button class="btn btn--danger" type="button">삭제</button></td></tr><tr><td>박민수</td><td>초코 케이크</td><td>★★★☆☆ 3.0</td><td>맛은 괜찮은데 배달이 늦었어요.</td><td>2025.01.05</td><td><button class="btn" type="button">상세보기</button> <button class="btn btn--danger" type="button">숨김</button> <button class="btn btn--danger" type="button">삭제</button></td></tr></tbody></table></div>
       </main>
     </div>
   </div>
+
+  <!-- 공통 HTML 조각을 불러오는 JavaScript -->
   <script src="/js/include.js"></script>
+
+  <!-- 확인창과 공통 화면 동작 -->
   <script src="/js/common.js"></script>
+
+  <!-- 후기 상태 변경 등 관리자 화면 전용 동작 -->
   <script src="/js/admin.js"></script>
 </body>
 </html>

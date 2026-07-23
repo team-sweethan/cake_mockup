@@ -11,10 +11,15 @@
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body data-page-title="매장">
+  <!-- 관리자 사이드바와 콘텐츠를 배치하는 전체 레이아웃 -->
   <div class="admin-layout">
+    <!-- 관리자 공통 사이드바를 불러오는 영역 -->
     <div class="admin-sidebar-slot" data-include="/components/admin-sidebar.html"></div>
     <div class="admin-main">
+      <!-- 관리자 공통 헤더를 불러오는 영역 -->
       <div data-include="/components/admin-header.html"></div>
+
+      <!-- 매장 정보, 영업시간, 픽업 설정을 관리하는 핵심 콘텐츠 -->
       <main class="admin-content">
         <h1 class="admin-page-title">매장 정보 관리</h1><form data-mock-form data-success-message="매장 정보가 목업 상태로 저장되었습니다." style="max-width:680px"><section class="section"><h2 class="section-title">기본 정보</h2><div class="panel"><div class="form-group"><label class="form-label" for="store-name">매장명 <span class="required">*</span></label><input class="form-control" id="store-name" value="스위트온 케이크" required></div><div class="form-group"><label class="form-label" for="store-description">매장 소개</label><textarea class="form-control form-control--textarea" id="store-description">정성껏 만드는 예약 케이크 전문점입니다.</textarea></div><div class="form-group"><label class="form-label" for="store-address">주소 <span class="required">*</span></label><input class="form-control" id="store-address" value="서울시 OO구 OO로 OO번지" required></div><div class="form-group"><label class="form-label" for="store-phone">연락처 <span class="required">*</span></label><input class="form-control" id="store-phone" value="02-0000-0000" required></div></div></section>
         <section class="section"><h2 class="section-title">영업 시간</h2><div class="panel"><div class="grid grid--2"><div class="form-group"><label class="form-label" for="weekday-hours">평일 영업시간</label><input class="form-control" id="weekday-hours" value="10:00 ~ 20:00"></div><div class="form-group"><label class="form-label" for="weekend-hours">주말 영업시간</label><input class="form-control" id="weekend-hours" value="11:00 ~ 18:00"></div></div><fieldset class="form-group"><legend class="form-label">정기 휴무일</legend><div class="choice-list"><label class="choice"><input type="checkbox"> 월</label><label class="choice"><input type="checkbox"> 화</label><label class="choice"><input type="checkbox"> 수</label><label class="choice"><input type="checkbox"> 목</label><label class="choice"><input type="checkbox"> 금</label><label class="choice"><input type="checkbox"> 토</label><label class="choice"><input type="checkbox"> 일</label></div></fieldset><div class="form-group"><label class="form-label" for="special-holiday">특정 휴무일 추가</label><input class="form-control" id="special-holiday" value="2025-01-27 (설 연휴)"><p class="form-help">추가한 휴무일 목록이 표시됨</p></div></div></section>
@@ -22,8 +27,14 @@
       </main>
     </div>
   </div>
+
+  <!-- 공통 HTML 조각을 불러오는 JavaScript -->
   <script src="/js/include.js"></script>
+
+  <!-- 폼 검증과 공통 화면 동작 -->
   <script src="/js/common.js"></script>
+
+  <!-- 관리자 화면 전용 동작 -->
   <script src="/js/admin.js"></script>
 </body>
 </html>
