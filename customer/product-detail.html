@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,18 +11,191 @@
   <link rel="stylesheet" href="/css/customer.css">
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
+
 <body data-page-title="상품 상세">
   <!-- 고객 공통 헤더를 불러오는 영역 -->
   <div data-include="/components/customer-header.html"></div>
 
   <!-- 상품 이미지, 정보, 수량, 주문 버튼을 표시하는 핵심 콘텐츠 -->
   <main class="page-container ">
-    <h1>상품 상세</h1><p class="text-muted section"><a href="/customer/main.html">메인</a> &gt; <a href="/customer/product-list.html">전체 상품</a> &gt; 딸기 생크림 케이크</p>
-    <section class="grid grid--2 section"><div class="product-gallery"><div class="placeholder-image placeholder-image--lg">상품 이미지</div><div class="grid grid--4 product-gallery__thumbnails"><div class="placeholder-image placeholder-image--sm">이미지 1</div><div class="placeholder-image placeholder-image--sm">이미지 2</div><div class="placeholder-image placeholder-image--sm">이미지 3</div><div class="placeholder-image placeholder-image--sm">이미지 4</div></div></div>
-      <div><span class="badge">일반 케이크</span><h2 style="font-size:20px;margin-top:4px">딸기 생크림 케이크</h2><p style="font-size:16px;font-weight:600">35,000원</p><p class="panel panel--soft section">신선한 딸기와 부드러운 생크림으로 만든 케이크입니다.</p><div class="data-row"><span class="data-row__label">판매 상태</span><span><span class="badge badge--success">판매 중</span></span></div><div class="data-row"><span class="data-row__label">재고 상태</span><span><span class="badge badge--success">재고 있음 (12개)</span></span></div><div class="data-row"><span class="data-row__label">알레르기 정보</span><span>밀, 유제품, 계란</span></div><div class="data-row"><span class="data-row__label">픽업 가능일</span><span>주문일로부터 2일 후 ~ 14일 이내</span></div>
-      <div class="form-group" style="margin-top:12px"><span class="form-label">수량</span><div class="quantity-control" data-quantity data-min="1" data-max="10"><button class="btn" type="button" data-quantity-change="-1" aria-label="수량 감소">−</button><output class="panel quantity-control__value" data-quantity-value>1</output><button class="btn" type="button" data-quantity-change="1" aria-label="수량 증가">+</button></div></div>
-      <div class="stack"><div class="cluster"><a class="btn btn--primary" href="/customer/pickup-setting.html?intent=order" data-prepare-product>픽업 일시 선택</a><button class="btn" type="button" data-add-product-cart>장바구니 담기</button><a class="btn btn--outline" href="/customer/chat.html?productId=cake-strawberry-cream">💬 1:1 상품 문의</a></div><div class="cluster"><a class="btn" href="/customer/custom-option.html">제작 옵션 선택</a><span class="note">주문 제작 상품 버튼</span></div></div></div></section>
-    <section class="section"><h2 class="section-title">후기</h2><div class="cluster"><strong style="font-size:24px">4.5</strong><span class="text-muted">★★★★★ (28개 후기)</span></div><div class="stack"><article class="panel"><div class="cluster cluster--between text-muted"><span>김OO | ★★★★★</span><time>2025.01.15</time></div><p>맛있고 예뻐요.</p></article><article class="panel"><div class="cluster cluster--between text-muted"><span>이OO | ★★★★☆</span><time>2025.01.10</time></div><p>달지 않고 좋아요.</p></article><article class="panel"><div class="cluster cluster--between text-muted"><span>박OO | ★★★★★</span><time>2025.01.05</time></div><p>픽업이 편리했습니다.</p></article></div></section>
+    <h1>상품 상세</h1>
+    <p class="text-muted section"><a href="/customer/main.html">메인</a> &gt; <a href="/customer/product-list.html">전체
+        상품</a> &gt; 딸기 생크림 케이크</p>
+    <section class="grid grid--2 section">
+      <div class="product-gallery">
+        <div class="placeholder-image placeholder-image--lg">상품 이미지</div>
+        <div class="grid grid--4 product-gallery__thumbnails">
+          <div class="placeholder-image placeholder-image--sm">이미지 1</div>
+          <div class="placeholder-image placeholder-image--sm">이미지 2</div>
+          <div class="placeholder-image placeholder-image--sm">이미지 3</div>
+          <div class="placeholder-image placeholder-image--sm">이미지 4</div>
+        </div>
+      </div>
+      <div>
+        <span class="badge">일반 케이크</span>
+        <h2 style="font-size:20px;margin-top:4px">딸기 생크림 케이크</h2>
+        <p style="font-size:16px;font-weight:600">35,000원</p>
+        <p class="panel panel--soft section">신선한 딸기와 부드러운 생크림으로 만든 케이크입니다.</p>
+        <div class="data-row">
+          <span class="data-row__label">판매 상태</span>
+          <span><span class="badge badge--success">판매 중</span></span>
+        </div>
+        <div class="data-row">
+          <span class="data-row__label">재고 상태</span>
+          <span><span class="badge badge--success">재고 있음 (12개)</span></span>
+        </div>
+        <div class="data-row"><span class="data-row__label">알레르기 정보</span><span>밀, 유제품, 계란</span></div>
+        <div class="data-row"><span class="data-row__label">픽업 가능일</span><span>주문일로부터 2일 후 ~ 14일 이내</span></div>
+        <div class="data-row">
+            <span class="data-row__label">픽업 날짜 선택 <span class="required">*</span></span>
+            <span>
+              <input class="form-control" id="pickup-date" type="date" value="2025-01-17" required>
+              <p class="note">픽업 가능 기간: 주문일로부터 2일 후 ~ 14일 이내</p>
+            </span>
+        </div>
+        <div class="data-row">
+          <span class="data-row__label">픽업 시간 선택<span class="required">*</span></span>
+          <span>
+              <select class="form-control" id="custom-time" required>
+                <option value="">시간 선택</option>
+                <option>14:00</option>
+                <option>15:00</option>
+            </select>
+          </span>
+        </div>
+        
+        <div class="data-row">
+          <span class="data-row__label">제작 옵션<span class="required">*</span></span>
+          <span>
+            <div class="panel stack">
+              <div class="form-group">
+                <label class="form-label" for="product-size">크기 <span class="required">*</span></label>
+                <select class="form-control" id="product-size" name="size" required>
+                  <option value="">크기 선택</option>
+                  <option value="1호 (10cm)" data-option-price="0">
+                    1호 (10cm)
+                  </option>
+                  <option value="2호 (15cm)" data-option-price="5000">
+                    2호 (15cm) +5,000원
+                  </option>
+                  <option value="3호 (21cm)" data-option-price="10000">
+                    3호 (21cm) +10,000원
+                  </option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="product-flavor">맛 <span class="required">*</span></label>
+                <select class="form-control" id="product-flavor" name="flavor" required>
+                  <option value="">맛 선택</option>
+                  <option value="바닐라" data-option-price="0">
+                    바닐라
+                  </option>
+                  <option value="초코" data-option-price="2000">
+                    초코 +2,000원
+                  </option>
+                  <option value="딸기" data-option-price="2000">
+                    딸기 +2,000원
+                  </option>
+                  <option value="녹차" data-option-price="3000">
+                    녹차 +3,000원
+                  </option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="product-color">색상 <span class="required">*</span></label>
+                <select class="form-control" id="product-color" name="color" required>
+                  <option value="">색상 선택</option>
+                  <option value="화이트" data-option-price="0">
+                    화이트
+                  </option>
+                  <option value="아이보리" data-option-price="0">
+                    아이보리
+                  </option>
+                  <option value="핑크" data-option-price="2000">
+                    핑크 +2,000원
+                  </option>
+                  <option value="민트" data-option-price="2000">
+                    민트 +2,000원
+                  </option>
+                </select>
+              </div>
+              <div class="form-group"><label class="form-label" for="lettering">레터링 문구</label><input class="form-control"
+                  id="lettering" maxlength="20" placeholder="예: Happy Birthday OO (20자 이내)"></div>
+              <div class="form-group"><label class="form-label" for="custom-note">요청사항</label><textarea
+                  class="form-control form-control--textarea" id="custom-note"
+                  placeholder="추가 요청사항 (예: 장식 스타일, 특이사항 등)"></textarea></div>
+              <div class="form-group"><label class="form-label" for="reference-image">참고 이미지 첨부</label><input
+                  class="form-control" id="reference-image" type="file" accept="image/jpeg,image/png">
+                <p class="form-help">JPG, PNG, 최대 5MB</p>
+              </div>
+            </div>
+          </span>
+        </div>
+        <div class="product-purchase-row">
+          <div class="form-group">
+            <span class="form-label">수량</span>
+            <div class="quantity-control" data-quantity data-min="1" data-max="10">
+                <button class="btn" type="button" data-quantity-change="-1" aria-label="수량 감소">−</button>
+                <output class="panel quantity-control__value" data-quantity-value>1</output>
+                <button class="btn" type="button" data-quantity-change="1" aria-label="수량 증가">+</button>
+            </div>
+          </div>
+          <div class="product-purchase-actions">
+            <button class="btn" type="button" data-add-product-cart>장바구니 담기</button>
+            <a class="btn btn--outline" href="/customer/chat.html?productId=cake-strawberry-cream">💬 1:1 상품 문의</a>
+          </div>
+          <div class="cluster">
+            <a class="btn btn--primary" href="/customer/order-form.html">구매하기</a>
+          </div>
+          <div class="panel product-selection-summary"
+     data-selection-summary
+     hidden>
+  <div class="cluster cluster--between">
+    <strong>딸기 생크림 케이크</strong>
+
+    <button class="btn"
+            type="button"
+            data-selection-reset
+            aria-label="선택 초기화">×</button>
+  </div>
+
+  <p class="product-selection-summary__options"
+     data-selection-options></p>
+
+  <p class="product-selection-summary__lettering"
+     data-selection-lettering
+     hidden></p>
+
+  <div class="cluster cluster--between">
+    <span>
+      수량 <strong data-summary-quantity>1</strong>개
+    </span>
+
+    <strong data-summary-price>35,000원</strong>
+  </div>
+</div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <h2 class="section-title">후기</h2>
+      <div class="cluster"><strong style="font-size:24px">4.5</strong><span class="text-muted">★★★★★ (28개 후기)</span>
+      </div>
+      <div class="stack">
+        <article class="panel">
+          <div class="cluster cluster--between text-muted"><span>김OO | ★★★★★</span><time>2025.01.15</time></div>
+          <p>맛있고 예뻐요.</p>
+        </article>
+        <article class="panel">
+          <div class="cluster cluster--between text-muted"><span>이OO | ★★★★☆</span><time>2025.01.10</time></div>
+          <p>달지 않고 좋아요.</p>
+        </article>
+        <article class="panel">
+          <div class="cluster cluster--between text-muted"><span>박OO | ★★★★★</span><time>2025.01.05</time></div>
+          <p>픽업이 편리했습니다.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <!-- 고객 공통 푸터를 불러오는 영역 -->
@@ -42,4 +216,5 @@
   <!-- 고객 토스트 알림 -->
   <script src="/js/customer/notification.js"></script>
 </body>
+
 </html>
