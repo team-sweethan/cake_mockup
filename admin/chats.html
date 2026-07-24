@@ -26,7 +26,7 @@
         <div class="cluster cluster--between section">
           <div>
             <h1>채팅 관리</h1>
-            <p class="text-muted">고객 1:1 문의 응대 및 주문 제작 승인·거절 관리 페이지입니다.</p>
+            <p class="text-muted">고객 1:1 문의 응대 및 주문 상태(접수, 제작, 픽업) 관리 페이지입니다.</p>
           </div>
         </div>
 
@@ -54,7 +54,7 @@
                 </div>
                 <p class="text-muted" style="margin:0; font-size:12px;">파란색 레터링 문구 관련 문의입니다...</p>
                 <div class="cluster cluster--between" style="margin-top:6px; font-size:11px;">
-                  <span class="badge badge--warning">ORD-001 승인대기</span>
+                  <span class="badge badge--info">ORD-001 결제완료</span>
                   <span class="text-muted">10분 전</span>
                 </div>
               </div>
@@ -93,7 +93,7 @@
             <div class="chat-room__header cluster cluster--between">
               <div>
                 <strong>김철수 고객님과의 1:1 상담</strong>
-                <p class="text-muted">가입일: 2025.11.10 | 총 주문: 3건 (상태: <span class="badge badge--warning">승인 대기</span>)</p>
+                <p class="text-muted">가입일: 2025.11.10 | 총 주문: 3건 (최근 주문: <span class="badge badge--info">결제 완료</span>)</p>
               </div>
               <a class="btn btn--outline" href="/admin/members.html">회원 상세 정보</a>
             </div>
@@ -151,8 +151,8 @@
               <!-- 시스템 메시지 카드 -->
               <div class="chat-msg chat-msg--system" id="adminSystemMsg">
                 <div class="chat-msg__content">
-                  <strong>[시스템] 주문(ORD-001) 제작 승인 요청 상태입니다.</strong><br>
-                  우측 패널에서 주문 사양을 확인 후 [제작 승인] 또는 [제작 거절] 버튼을 눌러주세요.
+                  <strong>[시스템] 주문(ORD-001)의 결제가 완료되었습니다.</strong><br>
+                  우측 주문 정보를 확인한 후 [주문 접수 처리]를 진행해 주세요.
                 </div>
               </div>
 
@@ -188,8 +188,7 @@
                     <select class="form-control" id="quickTemplateSelect" style="width:auto; height:32px; padding:2px 8px; font-size:12px;">
                       <option value="">-- 자주 쓰는 답변 선택 --</option>
                       <option value="파란색 레터링 작업 정상 가능합니다. 사진 참고하여 제작하겠습니다.">파란색 레터링 가능 안내</option>
-                      <option value="요청하신 주문 건의 제작이 승인되었습니다. 결제를 진행해 주세요.">제작 승인 안내</option>
-                      <option value="죄송합니다. 해당 일정의 제작 예약이 마감되어 수락이 어렵습니다.">제작 거절 안내</option>
+                      <option value="주문이 정상적으로 접수되었습니다. 예쁘게 준비해 드리겠습니다.">주문 접수 안내</option>
                       <option value="픽업 시간 변경이 완료되었습니다. 지정된 시간에 방문해 주세요.">픽업 시간 안내</option>
                     </select>
                   </div>
@@ -207,21 +206,23 @@
             <h3 style="font-size:14px; margin-bottom:4px; border-bottom:1px solid var(--color-border-light); padding-bottom:6px;">연동 주문 내역 (chat_room_orders)</h3>
             <p class="text-muted" style="font-size:11px; margin-bottom:10px;">주문 카드를 클릭하면 해당 문의 대화 위치로 이동합니다.</p>
 
-            <!-- 주문 카드 1 (ORD-001 - 승인 대기) -->
+            <!-- 주문 카드 1 (ORD-001 - 결제 완료) -->
             <div class="panel section admin-order-item" data-scroll-to="msg-admin-ord-001" style="cursor:pointer; padding:10px; margin-bottom:12px; background:var(--color-background-soft);">
               <div class="cluster cluster--between" style="margin-bottom:6px;">
                 <strong>ORD-001</strong>
-                <span class="badge badge--warning" id="orderStatusBadge001">승인 대기</span>
+                <span class="badge badge--info" id="orderStatusBadge001">결제 완료</span>
               </div>
               <p style="margin:0; font-weight:600;">레터링 주문 케이크</p>
               <p class="text-muted" style="font-size:12px; margin:2px 0;">픽업: 2026.01.20 14:00</p>
               <p class="text-muted" style="font-size:12px; margin:2px 0;">옵션: 1호 / 바닐라시트 / 파란색레터링</p>
               <p style="font-size:13px; font-weight:700; margin-top:4px;">금액: 55,000원</p>
 
-              <!-- 관리자 조작 버튼 그룹 -->
+              <!-- 관리자 조작 버튼 그룹 (상태별 버튼 전개) -->
               <div class="stack" style="margin-top:10px;" id="orderActionBtns001">
-                <button type="button" class="btn btn--primary btn--block btn--xs" id="btnApproveOrder">✔ 제작 승인 처리</button>
-                <button type="button" class="btn btn--danger btn--block btn--xs" id="btnRejectOrder">✖ 제작 거절 처리</button>
+                <button type="button" class="btn btn--primary btn--block btn--xs" id="btnAcceptOrder">✔ 주문 접수 처리</button>
+                <button type="button" class="btn btn--outline btn--block btn--xs" id="btnStartPreparing" hidden>제작 시작 처리</button>
+                <button type="button" class="btn btn--outline btn--block btn--xs" id="btnReadyOrder" hidden>픽업 준비 완료</button>
+                <button type="button" class="btn btn--outline btn--block btn--xs" id="btnPickupOrder" hidden>픽업 완료 처리</button>
                 <a class="btn btn--outline btn--block btn--xs" href="/admin/order-detail.html">주문 상세서 보기</a>
               </div>
             </div>

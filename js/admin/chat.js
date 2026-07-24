@@ -55,38 +55,91 @@
       });
     }
 
-    // 제작 승인 / 거절 처리 목업 버튼
-    const btnApprove = document.getElementById("btnApproveOrder");
-    const btnReject = document.getElementById("btnRejectOrder");
+    // 관리자 주문 상태 전환 스크립트 (PAID -> ACCEPTED -> PREPARING -> READY -> PICKED_UP)
+    const btnAccept = document.getElementById("btnAcceptOrder");
+    const btnStartPreparing = document.getElementById("btnStartPreparing");
+    const btnReady = document.getElementById("btnReadyOrder");
+    const btnPickup = document.getElementById("btnPickupOrder");
     const badge001 = document.getElementById("orderStatusBadge001");
 
-    if (btnApprove && chatMessages) {
-      btnApprove.addEventListener("click", function () {
-        if (badge001) {
-          badge001.textContent = "결제 대기";
-          badge001.className = "badge badge--info";
-        }
-        const sysMsg = document.createElement("div");
-        sysMsg.className = "chat-msg chat-msg--system";
-        sysMsg.innerHTML = '<div class="chat-msg__content"><strong>[시스템] 주문(ORD-001) 제작 승인이 완료되었습니다.</strong><br>고객 대화방에 주문서 작성 및 결제 안내 버튼 메시지가 전송되었습니다.</div>';
-        chatMessages.appendChild(sysMsg);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-        alert("ORD-001 주문 제작이 승인되었습니다!");
+    function appendSystemMessage(title, description) {
+      if (!chatMessages) return;
+
+      const message = document.createElement("div");
+      message.className = "chat-msg chat-msg--system";
+
+      const content = document.createElement("div");
+      content.className = "chat-msg__content";
+
+      const strong = document.createElement("strong");
+      strong.textContent = title;
+
+      content.appendChild(strong);
+
+      if (description) {
+        content.appendChild(document.createElement("br"));
+        content.appendChild(document.createTextNode(description));
+      }
+
+      message.appendChild(content);
+      chatMessages.appendChild(message);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function updateOrderBadge(text, className) {
+      if (!badge001) return;
+      badge001.textContent = text;
+      badge001.className = "badge " + className;
+    }
+
+    if (btnAccept) {
+      btnAccept.addEventListener("click", function () {
+        updateOrderBadge("주문 접수", "badge--success");
+        appendSystemMessage(
+          "[시스템] 주문(ORD-001)이 접수되었습니다.",
+          "고객에게 주문 접수 안내가 전송되었습니다."
+        );
+        btnAccept.hidden = true;
+        if (btnStartPreparing) btnStartPreparing.hidden = false;
+        alert("ORD-001 주문이 정상적으로 접수되었습니다.");
       });
     }
 
-    if (btnReject && chatMessages) {
-      btnReject.addEventListener("click", function () {
-        if (badge001) {
-          badge001.textContent = "제작 거절됨";
-          badge001.className = "badge badge--danger";
-        }
-        const sysMsg = document.createElement("div");
-        sysMsg.className = "chat-msg chat-msg--system";
-        sysMsg.innerHTML = '<div class="chat-msg__content"><strong>[시스템] 주문(ORD-001) 제작이 거절되었습니다.</strong><br>사유: 일정 마감 또는 제작 불가 옵션</div>';
-        chatMessages.appendChild(sysMsg);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-        alert("ORD-001 주문 제작이 거절 처리되었습니다.");
+    if (btnStartPreparing) {
+      btnStartPreparing.addEventListener("click", function () {
+        updateOrderBadge("제작 중", "badge--info");
+        appendSystemMessage(
+          "[시스템] 주문(ORD-001)의 제작이 시작되었습니다.",
+          "상품 제작 및 준비가 진행 중입니다."
+        );
+        btnStartPreparing.hidden = true;
+        if (btnReady) btnReady.hidden = false;
+        alert("ORD-001 주문의 제작이 시작되었습니다.");
+      });
+    }
+
+    if (btnReady) {
+      btnReady.addEventListener("click", function () {
+        updateOrderBadge("픽업 준비", "badge--warning");
+        appendSystemMessage(
+          "[시스템] 주문(ORD-001)의 픽업 준비가 완료되었습니다.",
+          "고객에게 픽업 준비 완료 알림이 전송되었습니다."
+        );
+        btnReady.hidden = true;
+        if (btnPickup) btnPickup.hidden = false;
+        alert("ORD-001 주문의 픽업 준비가 완료되었습니다.");
+      });
+    }
+
+    if (btnPickup) {
+      btnPickup.addEventListener("click", function () {
+        updateOrderBadge("픽업 완료", "badge--success");
+        appendSystemMessage(
+          "[시스템] 주문(ORD-001)의 픽업이 완료되었습니다.",
+          "주문이 고객에게 정상적으로 인도되었습니다."
+        );
+        btnPickup.hidden = true;
+        alert("ORD-001 주문의 픽업이 완료되었습니다.");
       });
     }
 

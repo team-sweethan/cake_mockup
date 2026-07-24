@@ -45,7 +45,7 @@
 
     // 고객 페이지 접속 1.2초 후 토스트 알림 목업을 자동 시연한다.
     setTimeout(function () {
-      showCustomerToast("🎉 [주문 승인] 레터링 케이크 제작이 승인되었습니다! 결제를 진행해 주세요.", "/customer/chat.html");
+      showCustomerToast("✅ [주문 접수] 레터링 케이크 주문이 정상적으로 접수되었습니다.", "/customer/order-detail.html");
     }, 1200);
   });
 })();

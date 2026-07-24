@@ -31,7 +31,7 @@
 
     // 관리자 페이지 접속 1.2초 후 토스트 알림 목업을 자동 시연한다.
     setTimeout(function () {
-      showAdminToast("💬 [신규 채팅 문의] 김철수: 파란색 레터링 가능한가요?", "/admin/chats.html");
+      showAdminToast("💳 [결제 완료] ORD-001 주문의 결제가 완료되었습니다.", "/admin/chats.html");
     }, 1200);
   });
 })();

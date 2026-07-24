@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +11,7 @@
   <link rel="stylesheet" href="/css/customer.css">
   <link rel="stylesheet" href="/css/responsive.css">
 </head>
+
 <body data-page-title="1:1 채팅 문의">
   <!-- 고객 공통 헤더를 불러오는 영역 -->
   <div data-include="/components/customer-header.html"></div>
@@ -27,16 +29,16 @@
       <aside class="panel chat-sidebar">
         <strong style="display:block; margin-bottom:4px;">연동 주문 내역 (2건)</strong>
         <p class="text-muted" style="margin-bottom:12px;">주문 카드를 클릭하면 해당 대화 위치로 이동합니다.</p>
-        
+
         <div class="stack">
           <div class="panel chat-order-item" data-scroll-to="msg-start-ord-001" style="cursor:pointer; padding:10px;">
             <div class="cluster cluster--between" style="margin-bottom:4px;">
               <strong>ORD-001</strong>
-              <span class="badge badge--warning">승인 대기</span>
+              <span class="badge badge--info">결제 완료</span>
             </div>
             <p class="text-muted" style="margin:0;">레터링 주문 케이크</p>
             <p class="text-muted" style="font-size:11px;">픽업: 01.20 14:00</p>
-            <a class="btn btn--block" href="/customer/custom-request.html" style="margin-top:6px;">주문 상세 보기</a>
+            <a class="btn btn--block" href="/customer/order-detail.html" style="margin-top:6px;">주문 상세 보기</a>
           </div>
 
           <div class="panel chat-order-item" data-scroll-to="msg-start-ord-002" style="cursor:pointer; padding:10px;">
@@ -97,7 +99,8 @@
           <!-- 내 메시지 (이미지 첨부 예시) -->
           <div class="chat-msg chat-msg--me">
             <div class="chat-msg__body">
-              <div class="placeholder-image placeholder-image--sm" style="width:140px; height:100px; margin-bottom:4px;">
+              <div class="placeholder-image placeholder-image--sm"
+                style="width:140px; height:100px; margin-bottom:4px;">
                 [참고 이미지]
               </div>
               <div class="chat-msg__content">
@@ -110,12 +113,13 @@
             </div>
           </div>
 
-          <!-- 시스템 카드 메시지 (제작 승인 완료 및 결제 안내) -->
+          <!-- 시스템 카드 메시지 (주문 접수 안내) -->
           <div class="chat-msg chat-msg--system">
             <div class="chat-msg__content">
-              <strong>[시스템] 주문(ORD-001) 제작 승인이 완료되었습니다.</strong><br>
-              아래 버튼을 눌러 결제를 진행해 주세요.<br>
-              <a class="btn btn--primary" href="/customer/order-form.html" style="margin-top:6px; display:inline-block;">주문서 작성 및 결제하기</a>
+              <strong>[시스템] 주문(ORD-001)이 접수되었습니다.</strong><br>
+              결제가 정상적으로 확인되었으며 상품 준비가 진행될 예정입니다.<br>
+              <a class="btn btn--outline" href="/customer/order-detail.html"
+                style="margin-top:6px; display:inline-block;">주문 상세 보기</a>
             </div>
           </div>
 
@@ -175,4 +179,5 @@
   <!-- 고객 토스트 알림 -->
   <script src="/js/customer/notification.js"></script>
 </body>
+
 </html>
